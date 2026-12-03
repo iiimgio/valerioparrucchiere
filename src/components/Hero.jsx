@@ -1,5 +1,26 @@
-import { CalendarCheck, CreditCard, MapPin, Phone, Star } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowDownRight, CalendarCheck, CreditCard, MapPin, Phone, Star } from 'lucide-react';
 import { SALON_IMAGES, SALON_INFO } from '../data/salonData';
+
+const EASE = [0.22, 1, 0.36, 1];
+
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.09,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 18 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: EASE },
+  },
+};
 
 export default function Hero() {
   const handleImageError = (event) => {
@@ -13,71 +34,120 @@ export default function Hero() {
     <section id="top" className="bg-white py-12 sm:py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          {/* Left Column (7 cols) */}
-          <div className="lg:col-span-7">
-            {/* Minimal Google Rating Pill */}
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#E4E7EC] bg-[#F5F6F8] px-3.5 py-1.5 text-xs font-medium text-[#111315] sm:text-sm">
-              <span className="inline-flex items-center gap-1 text-[#9A6B3B]">
-                <Star className="h-3.5 w-3.5 fill-[#9A6B3B] text-[#9A6B3B]" aria-hidden="true" />
-                <span className="font-semibold text-[#111315]">
-                  {SALON_INFO.googleRatingCompact} su Google
+          {/* Left Column (7 cols) with Staggered Entrance */}
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            className="lg:col-span-7"
+          >
+            {/* Minimal Google Rating Pill on #F5F6F8 */}
+            <motion.div variants={itemVariants}>
+              <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#E4E7EC] bg-[#F5F6F8] px-3.5 py-1.5 text-xs font-medium text-[#111315] sm:text-sm">
+                <span className="inline-flex items-center gap-1 text-[#9A6B3B]">
+                  <Star
+                    className="h-3.5 w-3.5 fill-[#9A6B3B] text-[#9A6B3B]"
+                    aria-hidden="true"
+                  />
+                  <span className="font-semibold text-[#111315]">
+                    {SALON_INFO.googleRatingCompact} su Google
+                  </span>
                 </span>
-              </span>
-              <span className="text-[#5A606B]">
-                ({SALON_INFO.googleReviewsCount} recensioni)
-              </span>
-              <span className="text-[#E4E7EC]" aria-hidden="true">•</span>
-              <span className="text-[#5A606B]">Corso della Giovecca, Ferrara</span>
-            </div>
+                <span className="text-[#5A606B]">
+                  ({SALON_INFO.googleReviewsCount} recensioni)
+                </span>
+                <span className="text-[#E4E7EC]" aria-hidden="true">
+                  •
+                </span>
+                <span className="text-[#5A606B]">Corso della Giovecca, Ferrara</span>
+              </div>
+            </motion.div>
 
             {/* H1 Headline */}
-            <h1 className="mt-6 font-heading text-4xl font-bold leading-[1.1] tracking-tight text-[#111315] sm:text-5xl lg:text-[3.35rem]">
+            <motion.h1
+              variants={itemVariants}
+              className="mt-6 font-heading text-4xl font-bold leading-[1.08] tracking-tight text-[#111315] sm:text-5xl lg:text-[3.4rem]"
+            >
               Taglio sartoriale e cura della barba nel cuore di Ferrara.
-            </h1>
+            </motion.h1>
 
-            {/* Concise Subtitle */}
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#5A606B] sm:text-lg">
+            {/* Subtitle */}
+            <motion.p
+              variants={itemVariants}
+              className="mt-5 max-w-xl text-base leading-relaxed text-[#5A606B] sm:text-lg"
+            >
               Precisione artigianale, attenzione ai dettagli e consulenza su misura per lo
               stile di ogni uomo.
-            </p>
+            </motion.p>
 
-            {/* Linear Action Buttons */}
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <a
+            {/* Linear Action Buttons with Micro-interactions */}
+            <motion.div
+              variants={itemVariants}
+              className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
+            >
+              <motion.a
                 href={SALON_INFO.phoneHref}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#111315] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#9A6B3B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A6B3B]"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.18 }}
+                className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#111315] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#9A6B3B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A6B3B]"
               >
-                <Phone className="h-4 w-4" aria-hidden="true" />
+                <Phone
+                  className="h-4 w-4 transition-transform duration-200 group-hover:-rotate-12"
+                  aria-hidden="true"
+                />
                 Prenota al {SALON_INFO.phoneShort}
-              </a>
-              <a
+              </motion.a>
+
+              <motion.a
                 href="#servizi"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#E4E7EC] bg-white px-6 py-3 text-sm font-medium text-[#111315] transition-colors hover:border-[#111315] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A6B3B]"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.18 }}
+                className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#E4E7EC] bg-white px-6 py-3 text-sm font-medium text-[#111315] transition-colors hover:border-[#111315] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A6B3B]"
               >
                 Esplora i Servizi
-              </a>
-            </div>
+                <ArrowDownRight
+                  className="h-4 w-4 text-[#9A6B3B] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </motion.a>
+            </motion.div>
 
             {/* Compact Info Strip */}
-            <div className="mt-9 grid grid-cols-1 gap-3 border-t border-[#E4E7EC] pt-6 text-sm text-[#5A606B] sm:grid-cols-3">
+            <motion.div
+              variants={itemVariants}
+              className="mt-9 grid grid-cols-1 gap-3 border-t border-[#E4E7EC] pt-6 text-sm text-[#5A606B] sm:grid-cols-3"
+            >
               <div className="flex items-center gap-2">
                 <MapPin className="h-4 w-4 shrink-0 text-[#9A6B3B]" aria-hidden="true" />
                 <span>{SALON_INFO.streetShort}</span>
               </div>
               <div className="flex items-center gap-2">
-                <CalendarCheck className="h-4 w-4 shrink-0 text-[#9A6B3B]" aria-hidden="true" />
+                <CalendarCheck
+                  className="h-4 w-4 shrink-0 text-[#9A6B3B]"
+                  aria-hidden="true"
+                />
                 <span>Su appuntamento</span>
               </div>
               <div className="flex items-center gap-2">
-                <CreditCard className="h-4 w-4 shrink-0 text-[#9A6B3B]" aria-hidden="true" />
+                <CreditCard
+                  className="h-4 w-4 shrink-0 text-[#9A6B3B]"
+                  aria-hidden="true"
+                />
                 <span>Carte e Pagamenti NFC</span>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
-          {/* Right Column (5 cols) — Clean Portrait Image, Zero Overlays */}
+          {/* Right Column (5 cols) — Clean Portrait Image with Gentle Scale Entrance */}
           <div className="lg:col-span-5">
-            <div className="aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[#E4E7EC] bg-[#F5F6F8]">
+            <motion.div
+              initial={{ opacity: 0, scale: 1.04 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.65, ease: EASE }}
+              className="aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[#E4E7EC] bg-[#F5F6F8]"
+            >
               <img
                 src={SALON_IMAGES.hero.local}
                 onError={handleImageError}
@@ -86,7 +156,7 @@ export default function Hero() {
                 decoding="async"
                 className="h-full w-full object-cover object-center"
               />
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>

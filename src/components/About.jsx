@@ -1,5 +1,8 @@
+import { motion } from 'framer-motion';
 import { Accessibility, CalendarCheck, CreditCard, Smile } from 'lucide-react';
 import { SALON_INFO } from '../data/salonData';
+
+const EASE = [0.22, 1, 0.36, 1];
 
 const HIGHLIGHTS = [
   {
@@ -30,11 +33,14 @@ const HIGHLIGHTS = [
 
 export default function About() {
   return (
-    <section
-      id="il-salone"
-      className="border-y border-[#E4E7EC] bg-[#F5F6F8] py-16 md:py-24"
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="il-salone" className="border-b border-[#E4E7EC] bg-[#F5F6F8] py-16 md:py-24">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.55, ease: EASE }}
+        className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"
+      >
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Narrative */}
           <div className="lg:col-span-5">
@@ -56,12 +62,12 @@ export default function About() {
             </p>
           </div>
 
-          {/* Right 4 Clean White Cards */}
+          {/* Right 4 Clean White Cards on #F5F6F8 */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
             {HIGHLIGHTS.map(({ icon: Icon, title, description }) => (
               <article
                 key={title}
-                className="rounded-xl border border-[#E4E7EC] bg-white p-6"
+                className="rounded-xl border border-[#E4E7EC] bg-white p-6 transition-colors hover:border-[#9A6B3B]/60"
               >
                 <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#F5F6F8] text-[#9A6B3B]">
                   <Icon className="h-5 w-5" aria-hidden="true" />
@@ -76,7 +82,7 @@ export default function About() {
             ))}
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

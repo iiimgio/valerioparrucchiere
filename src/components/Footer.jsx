@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { MapPin, Phone, X } from 'lucide-react';
 import { SALON_INFO } from '../data/salonData';
+import BrandMonogram from './BrandMonogram';
 
 export default function Footer() {
   const [privacyOpen, setPrivacyOpen] = useState(false);
@@ -27,12 +28,21 @@ export default function Footer() {
     <footer className="bg-[#111315] text-white">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
         <div className="grid grid-cols-1 gap-8 border-b border-white/10 pb-10 md:grid-cols-3">
-          {/* Brand & Address */}
+          {/* Brand with VP Monogram & Address */}
           <div className="md:col-span-2">
-            <p className="font-heading text-xl font-bold tracking-[0.04em] text-white">
-              {SALON_INFO.fullName}
-            </p>
-            <div className="mt-4 space-y-2 text-sm text-[#9CA3AF]">
+            <div className="flex items-center gap-3">
+              <BrandMonogram variant="dark" className="h-10 w-10" />
+              <div className="flex flex-col leading-none">
+                <span className="font-heading text-lg font-bold tracking-[0.06em] text-white">
+                  {SALON_INFO.brandTitle}
+                </span>
+                <span className="mt-1 text-[10px] font-medium tracking-[0.14em] text-[#9CA3AF] uppercase">
+                  {SALON_INFO.brandSubtitle}
+                </span>
+              </div>
+            </div>
+
+            <div className="mt-5 space-y-2 text-sm text-[#9CA3AF]">
               <a
                 href={SALON_INFO.mapsUrl}
                 target="_blank"

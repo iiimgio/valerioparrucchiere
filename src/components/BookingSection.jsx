@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import {
   Accessibility,
   CalendarCheck,
@@ -7,9 +8,13 @@ import {
   ExternalLink,
   MapPin,
   Phone,
+  Scissors,
   Smile,
+  X,
 } from 'lucide-react';
 import { OPENING_HOURS, SALON_INFO } from '../data/salonData';
+
+const EASE = [0.22, 1, 0.36, 1];
 
 function getLiveOpeningStatus() {
   const now = new Date();
@@ -43,7 +48,7 @@ function getLiveOpeningStatus() {
   };
 }
 
-export default function BookingSection() {
+export default function BookingSection({ selectedService, onClearService }) {
   const [liveStatus, setLiveStatus] = useState(() => getLiveOpeningStatus());
 
   useEffect(() => {
@@ -58,7 +63,13 @@ export default function BookingSection() {
       id="contatti"
       className="border-t border-[#E4E7EC] bg-[#F5F6F8] py-16 md:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.55, ease: EASE }}
+        className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"
+      >
         {/* Header */}
         <div className="max-w-xl">
           <p className="text-xs font-semibold tracking-[0.16em] text-[#9A6B3B] uppercase">
@@ -73,26 +84,70 @@ export default function BookingSection() {
           </p>
         </div>
 
-        {/* Clean 2-Column Layout */}
+        {/* Clean 2-Column White Cards on #F5F6F8 */}
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Left Card: Contacts, Call Button & Google Maps */}
+          {/* Left Card: WHITE (#FFFFFF) Contacts & Booking */}
           <div className="flex flex-col justify-between rounded-2xl border border-[#E4E7EC] bg-white p-6 sm:p-8 lg:col-span-6">
             <div>
               <h3 className="font-heading text-xl font-bold text-[#111315]">
-                Contatti e Indirizzo
+                Contatti e Prenotazione
               </h3>
               <p className="mt-1.5 text-sm text-[#5A606B]">
                 Prenotazione telefonica consigliata per evitare attese.
               </p>
 
-              {/* Primary Direct Call Button */}
-              <a
+              {/* Selected Service Summary Box (from ServicesMenu) */}
+              {selectedService && (
+                <div className="mt-5 rounded-xl border border-[#9A6B3B]/45 bg-[#FAF8F5] p-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-start gap-2.5">
+                      <Scissors
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#9A6B3B]"
+                        aria-hidden="true"
+                      />
+                      <div>
+                        <p className="text-[11px] font-semibold tracking-wider text-[#9A6B3B] uppercase">
+                          Servizio selezionato
+                        </p>
+                        <p className="mt-0.5 font-heading text-base font-semibold text-[#111315]">
+                          {selectedService.name}
+                        </p>
+                        <p className="mt-0.5 text-xs text-[#5A606B]">
+                          Durata stimata: {selectedService.duration} • Indicativo{' '}
+                          <span className="font-semibold text-[#9A6B3B]">
+                            {selectedService.price}
+                          </span>
+                        </p>
+                      </div>
+                    </div>
+                    {onClearService && (
+                      <button
+                        type="button"
+                        onClick={onClearService}
+                        aria-label="Rimuovi servizio selezionato"
+                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#5A606B] transition-colors hover:bg-[#E4E7EC]/60 hover:text-[#111315]"
+                      >
+                        <X className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* Primary Graphite Call Button */}
+              <motion.a
                 href={SALON_INFO.phoneHref}
-                className="mt-6 inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl bg-[#111315] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#9A6B3B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A6B3B] sm:text-base"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.18 }}
+                className="group mt-6 inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl bg-[#111315] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#9A6B3B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A6B3B] sm:text-base"
               >
-                <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
-                Chiama per Prenotare: {SALON_INFO.phoneDisplay}
-              </a>
+                <Phone
+                  className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:-rotate-12"
+                  aria-hidden="true"
+                />
+                Chiama Ora: {SALON_INFO.phoneDisplay}
+              </motion.a>
 
               {/* Address Box + Maps Link */}
               <div className="mt-6 rounded-xl border border-[#E4E7EC] bg-[#F5F6F8] p-4">
@@ -111,30 +166,41 @@ export default function BookingSection() {
                   </div>
                 </div>
 
-                <a
+                <motion.a
                   href={SALON_INFO.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  whileHover={{ y: -1 }}
+                  whileTap={{ scale: 0.99 }}
                   className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#E4E7EC] bg-white px-4 py-2 text-sm font-medium text-[#111315] transition-colors hover:border-[#111315]"
                 >
                   Apri su Google Maps
                   <ExternalLink className="h-4 w-4 text-[#9A6B3B]" aria-hidden="true" />
-                </a>
+                </motion.a>
               </div>
             </div>
 
             {/* Compact Info Summary */}
             <ul className="mt-6 grid grid-cols-1 gap-2.5 border-t border-[#E4E7EC] pt-5 text-xs text-[#5A606B] sm:grid-cols-2">
               <li className="flex items-center gap-2">
-                <CalendarCheck className="h-4 w-4 shrink-0 text-[#9A6B3B]" aria-hidden="true" />
+                <CalendarCheck
+                  className="h-4 w-4 shrink-0 text-[#9A6B3B]"
+                  aria-hidden="true"
+                />
                 <span>Prenotazione consigliata</span>
               </li>
               <li className="flex items-center gap-2">
-                <CreditCard className="h-4 w-4 shrink-0 text-[#9A6B3B]" aria-hidden="true" />
+                <CreditCard
+                  className="h-4 w-4 shrink-0 text-[#9A6B3B]"
+                  aria-hidden="true"
+                />
                 <span>Carte di credito, debito e NFC</span>
               </li>
               <li className="flex items-center gap-2">
-                <Accessibility className="h-4 w-4 shrink-0 text-[#9A6B3B]" aria-hidden="true" />
+                <Accessibility
+                  className="h-4 w-4 shrink-0 text-[#9A6B3B]"
+                  aria-hidden="true"
+                />
                 <span>Ingresso accessibile in sedia a rotelle</span>
               </li>
               <li className="flex items-center gap-2">
@@ -144,7 +210,7 @@ export default function BookingSection() {
             </ul>
           </div>
 
-          {/* Right Card: Weekly Opening Hours + Live Status */}
+          {/* Right Card: WHITE (#FFFFFF) Weekly Opening Hours + Live Status */}
           <div className="rounded-2xl border border-[#E4E7EC] bg-white p-6 sm:p-8 lg:col-span-6">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E7EC] pb-5">
               <div className="flex items-center gap-2.5">
@@ -209,7 +275,7 @@ export default function BookingSection() {
             </dl>
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

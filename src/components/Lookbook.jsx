@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { GALLERY_ITEMS } from '../data/salonData';
+
+const EASE = [0.22, 1, 0.36, 1];
 
 export default function Lookbook() {
   const [selectedIndex, setSelectedIndex] = useState(null);
@@ -57,7 +60,13 @@ export default function Lookbook() {
       id="galleria"
       className="border-y border-[#E4E7EC] bg-[#F5F6F8] py-16 md:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.55, ease: EASE }}
+        className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"
+      >
         {/* Header */}
         <div className="max-w-xl">
           <p className="text-xs font-semibold tracking-[0.16em] text-[#9A6B3B] uppercase">
@@ -71,7 +80,7 @@ export default function Lookbook() {
           </p>
         </div>
 
-        {/* Clean 2-col mobile / 3-col desktop square grid — NO text overlaid on images */}
+        {/* Clean 2-col mobile / 3-col desktop square grid with cinematic hover zoom */}
         <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
           {GALLERY_ITEMS.map((item, index) => (
             <button
@@ -88,7 +97,7 @@ export default function Lookbook() {
                   alt={item.alt}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
               </div>
               <div className="px-3.5 py-3 sm:px-4">
@@ -100,7 +109,7 @@ export default function Lookbook() {
             </button>
           ))}
         </div>
-      </div>
+      </motion.div>
 
       {/* Native Accessible Lightbox */}
       <dialog

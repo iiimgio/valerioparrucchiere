@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { Menu, Phone, X } from 'lucide-react';
 import { SALON_INFO } from '../data/salonData';
+import BrandMonogram from './BrandMonogram';
 
 const NAV_LINKS = [
   { label: 'Il Salone', href: '#il-salone' },
@@ -31,18 +33,24 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 h-20 border-b border-[#E4E7EC] bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Brand */}
+        {/* Brand with Custom VP Monogram */}
         <a
           href="#top"
-          className="flex flex-col leading-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9A6B3B]"
+          className="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9A6B3B]"
           aria-label={`${SALON_INFO.fullName} — Torna in cima`}
         >
-          <span className="font-heading text-xl font-bold tracking-[0.06em] text-[#111315] sm:text-2xl">
-            {SALON_INFO.brandTitle}
-          </span>
-          <span className="mt-1 text-[10px] font-medium tracking-[0.16em] text-[#5A606B] uppercase">
-            {SALON_INFO.brandSubtitle}
-          </span>
+          <BrandMonogram
+            variant="light"
+            className="h-10 w-10 transition-transform duration-300 group-hover:scale-105"
+          />
+          <div className="flex flex-col leading-none">
+            <span className="font-heading text-lg font-bold tracking-[0.06em] text-[#111315] sm:text-xl">
+              {SALON_INFO.brandTitle}
+            </span>
+            <span className="mt-1 text-[10px] font-medium tracking-[0.14em] text-[#5A606B] uppercase">
+              {SALON_INFO.brandSubtitle}
+            </span>
+          </div>
         </a>
 
         {/* Desktop Nav */}
@@ -60,13 +68,19 @@ export default function Navbar() {
 
         {/* Desktop Call CTA & Mobile Menu Toggle */}
         <div className="flex items-center gap-2.5">
-          <a
+          <motion.a
             href={SALON_INFO.phoneHref}
-            className="hidden min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#111315] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#9A6B3B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A6B3B] sm:inline-flex"
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.98 }}
+            transition={{ duration: 0.18 }}
+            className="group hidden min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#111315] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#9A6B3B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A6B3B] sm:inline-flex"
           >
-            <Phone className="h-4 w-4" aria-hidden="true" />
+            <Phone
+              className="h-4 w-4 transition-transform duration-200 group-hover:-rotate-12"
+              aria-hidden="true"
+            />
             <span>Chiama: {SALON_INFO.phoneShort}</span>
-          </a>
+          </motion.a>
 
           <button
             type="button"
