@@ -7,6 +7,7 @@ import {
   CreditCard,
   ExternalLink,
   MapPin,
+  Navigation,
   Phone,
   Scissors,
   Smile,
@@ -16,6 +17,9 @@ import { OPENING_HOURS, SALON_INFO } from '../data/salonData';
 import { getLiveOpeningStatus } from '../utils/openingHours';
 
 const EASE = [0.22, 1, 0.36, 1];
+
+const MAPS_EMBED_URL =
+  'https://maps.google.com/maps?q=Valerio%20Parrucchiere%20Maschile%2C%20Corso%20della%20Giovecca%20185%2FB%2C%2044121%20Ferrara%20FE&t=&z=16&ie=UTF8&iwloc=&output=embed';
 
 export default function BookingSection({
   selectedServices,
@@ -41,35 +45,32 @@ export default function BookingSection({
   );
 
   return (
-    <section
-      id="contatti"
-      className="border-t border-[#E4E7EC] bg-[#F5F6F8] py-16 md:py-24"
-    >
+    <section id="contatti" className="bg-white py-16 md:py-24">
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
+        viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: 0.55, ease: EASE }}
-        className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"
+        className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10"
       >
         {/* Header */}
-        <div className="max-w-xl">
+        <div className="max-w-2xl">
           <p className="text-xs font-semibold tracking-[0.16em] text-[#9A6B3B] uppercase">
-            Orari & Contatti
+            Dove Siamo, Orari & Contatti
           </p>
           <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#111315] sm:text-4xl">
-            Prenota il tuo appuntamento.
+            Prenota il tuo appuntamento a Ferrara.
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#5A606B] sm:text-base">
-            Chiamaci direttamente per verificare la prima disponibilità e riservare il tuo
-            orario in salone.
+            Chiamaci direttamente per verificare la prima disponibilità e raggiungici
+            comodamente in Corso della Giovecca 185/B.
           </p>
         </div>
 
-        {/* Clean 2-Column White Cards on #F5F6F8 */}
+        {/* Top 2 Balanced Columns */}
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Left Card: WHITE (#FFFFFF) Contacts & Booking */}
-          <div className="flex flex-col justify-between rounded-2xl border border-[#E4E7EC] bg-white p-6 sm:p-8 lg:col-span-6">
+          {/* Left Column: Contacts & Multi-Service Booking Summary */}
+          <div className="flex flex-col justify-between rounded-2xl border border-[#E4E7EC] bg-[#F5F6F8] p-6 sm:p-8 lg:col-span-6">
             <div>
               <h3 className="font-heading text-xl font-bold text-[#111315]">
                 Contatti e Prenotazione
@@ -80,7 +81,7 @@ export default function BookingSection({
 
               {/* Synchronized Multi-Service Summary Box */}
               {selectedServices.length > 0 && (
-                <div className="mt-5 rounded-xl border border-[#9A6B3B]/45 bg-[#FAF8F5] p-4">
+                <div className="mt-5 rounded-xl border border-[#9A6B3B]/45 bg-white p-4">
                   <div className="flex items-center justify-between gap-2 border-b border-[#E4E7EC] pb-2.5">
                     <span className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-wider text-[#9A6B3B] uppercase">
                       <Scissors className="h-3.5 w-3.5" aria-hidden="true" />
@@ -104,7 +105,7 @@ export default function BookingSection({
                         <span className="font-medium text-[#111315]">
                           {service.name}
                         </span>
-                        <div className="flex items-center gap-2 shrink-0">
+                        <div className="flex shrink-0 items-center gap-2">
                           <span className="text-xs font-semibold text-[#9A6B3B]">
                             {service.price}
                           </span>
@@ -112,7 +113,7 @@ export default function BookingSection({
                             type="button"
                             onClick={() => onToggleService(service)}
                             aria-label={`Rimuovi ${service.name}`}
-                            className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[#5A606B] hover:bg-[#E4E7EC] hover:text-[#111315]"
+                            className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[#5A606B] hover:bg-[#F5F6F8] hover:text-[#111315]"
                           >
                             <X className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
@@ -146,8 +147,8 @@ export default function BookingSection({
                 Chiama Ora: {SALON_INFO.phoneDisplay}
               </motion.a>
 
-              {/* Address Box + Maps Link */}
-              <div className="mt-6 rounded-xl border border-[#E4E7EC] bg-[#F5F6F8] p-4">
+              {/* Address Card */}
+              <div className="mt-6 rounded-xl border border-[#E4E7EC] bg-white p-4">
                 <div className="flex items-start gap-3">
                   <MapPin
                     className="mt-0.5 h-5 w-5 shrink-0 text-[#9A6B3B]"
@@ -155,25 +156,13 @@ export default function BookingSection({
                   />
                   <div>
                     <p className="text-xs font-semibold tracking-wider text-[#5A606B] uppercase">
-                      Dove Siamo
+                      Indirizzo
                     </p>
                     <p className="mt-1 text-sm font-semibold text-[#111315]">
                       {SALON_INFO.address}
                     </p>
                   </div>
                 </div>
-
-                <motion.a
-                  href={SALON_INFO.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ y: -1 }}
-                  whileTap={{ scale: 0.99 }}
-                  className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#E4E7EC] bg-white px-4 py-2 text-sm font-medium text-[#111315] transition-colors hover:border-[#111315]"
-                >
-                  Apri su Google Maps
-                  <ExternalLink className="h-4 w-4 text-[#9A6B3B]" aria-hidden="true" />
-                </motion.a>
               </div>
             </div>
 
@@ -184,30 +173,30 @@ export default function BookingSection({
                   className="h-4 w-4 shrink-0 text-[#9A6B3B]"
                   aria-hidden="true"
                 />
-                <span>Prenotazione consigliata</span>
+                <span>Su appuntamento</span>
               </li>
               <li className="flex items-center gap-2">
                 <CreditCard
                   className="h-4 w-4 shrink-0 text-[#9A6B3B]"
                   aria-hidden="true"
                 />
-                <span>Carte di credito, debito e NFC</span>
+                <span>Pagamenti Carte e NFC</span>
               </li>
               <li className="flex items-center gap-2">
                 <Accessibility
                   className="h-4 w-4 shrink-0 text-[#9A6B3B]"
                   aria-hidden="true"
                 />
-                <span>Ingresso accessibile in sedia a rotelle</span>
+                <span>Accessibile in sedia a rotelle</span>
               </li>
               <li className="flex items-center gap-2">
                 <Smile className="h-4 w-4 shrink-0 text-[#9A6B3B]" aria-hidden="true" />
-                <span>Adatto anche ai bambini</span>
+                <span>Taglio bambini</span>
               </li>
             </ul>
           </div>
 
-          {/* Right Card: WHITE (#FFFFFF) Weekly Opening Hours + Live Next Opening Badge */}
+          {/* Right Column: Weekly Opening Hours + Live Status */}
           <div className="rounded-2xl border border-[#E4E7EC] bg-white p-6 sm:p-8 lg:col-span-6">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E7EC] pb-5">
               <div className="flex items-center gap-2.5">
@@ -217,7 +206,6 @@ export default function BookingSection({
                 </h3>
               </div>
 
-              {/* Dynamic Status Badge with Closing / Next Opening Time */}
               <span
                 aria-live="polite"
                 className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold ${
@@ -282,6 +270,41 @@ export default function BookingSection({
                 );
               })}
             </dl>
+          </div>
+        </div>
+
+        {/* Bottom Full-Width Interactive Google Map */}
+        <div className="mt-8">
+          <div className="h-[360px] w-full overflow-hidden rounded-2xl border border-[#E4E7EC] bg-[#F5F6F8] md:h-[420px]">
+            <iframe
+              src={MAPS_EMBED_URL}
+              title="Mappa Valerio Parrucchiere Maschile Ferrara"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="h-full w-full border-0"
+              allowFullScreen
+            />
+          </div>
+
+          {/* Compact Directions Bar Below Map */}
+          <div className="mt-3 flex flex-col items-start justify-between gap-3 rounded-xl border border-[#E4E7EC] bg-[#F5F6F8] px-5 py-4 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-2.5 text-sm font-medium text-[#111315]">
+              <MapPin className="h-4 w-4 shrink-0 text-[#9A6B3B]" aria-hidden="true" />
+              <span>{SALON_INFO.address}</span>
+            </div>
+
+            <motion.a
+              href={SALON_INFO.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.98 }}
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#111315] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#9A6B3B] sm:w-auto"
+            >
+              <Navigation className="h-4 w-4" aria-hidden="true" />
+              Apri Indicazioni su Google Maps
+              <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+            </motion.a>
           </div>
         </div>
       </motion.div>

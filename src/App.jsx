@@ -5,9 +5,12 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import DividerStrip from './components/DividerStrip';
 import About from './components/About';
+import MethodSection from './components/MethodSection';
 import ServicesMenu from './components/ServicesMenu';
 import Lookbook from './components/Lookbook';
+import ProductsSection from './components/ProductsSection';
 import Reviews from './components/Reviews';
+import FaqSection from './components/FaqSection';
 import BookingSection from './components/BookingSection';
 import Footer from './components/Footer';
 import FloatingSummaryBar from './components/FloatingSummaryBar';
@@ -42,12 +45,15 @@ export default function App() {
           <Hero />
           <DividerStrip />
           <About />
+          <MethodSection />
           <ServicesMenu
             selectedServices={selectedServices}
             onToggleService={handleToggleService}
           />
           <Lookbook />
+          <ProductsSection />
           <Reviews />
+          <FaqSection />
           <BookingSection
             selectedServices={selectedServices}
             onToggleService={handleToggleService}

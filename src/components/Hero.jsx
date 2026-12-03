@@ -67,7 +67,7 @@ export default function Hero() {
       id="top"
       className="relative overflow-hidden bg-white py-12 sm:py-16 md:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           {/* Left Column (7 cols) with Staggered Entrance */}
           <motion.div

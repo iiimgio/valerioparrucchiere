@@ -22,7 +22,7 @@ export default function ServicesMenu({ selectedServices, onToggleService }) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.55, ease: EASE }}
-        className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"
+        className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10"
       >
         {/* Header */}
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">

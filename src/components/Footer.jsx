@@ -26,7 +26,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-[#111315] text-white">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-10">
         <div className="grid grid-cols-1 gap-8 border-b border-white/10 pb-10 md:grid-cols-3">
           {/* Brand with VP Monogram & Address */}
           <div className="md:col-span-2">
@@ -69,15 +69,20 @@ export default function Footer() {
             <h3 className="font-heading text-sm font-semibold tracking-wider text-white uppercase">
               Link Rapidi
             </h3>
-            <ul className="mt-3 space-y-2 text-sm text-[#9CA3AF]">
+            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-[#9CA3AF]">
               <li>
                 <a href="#il-salone" className="transition-colors hover:text-white">
                   Il Salone
                 </a>
               </li>
               <li>
+                <a href="#il-metodo" className="transition-colors hover:text-white">
+                  Il Metodo
+                </a>
+              </li>
+              <li>
                 <a href="#servizi" className="transition-colors hover:text-white">
-                  Servizi & Listino
+                  Servizi
                 </a>
               </li>
               <li>
@@ -86,8 +91,18 @@ export default function Footer() {
                 </a>
               </li>
               <li>
+                <a href="#recensioni" className="transition-colors hover:text-white">
+                  Recensioni
+                </a>
+              </li>
+              <li>
+                <a href="#faq" className="transition-colors hover:text-white">
+                  FAQ
+                </a>
+              </li>
+              <li>
                 <a href="#contatti" className="transition-colors hover:text-white">
-                  Orari & Contatti
+                  Dove Siamo
                 </a>
               </li>
             </ul>
