@@ -24,7 +24,27 @@
   }
 }
 
-/* Native dialog backdrop styling for Lightbox & Privacy Policy */
+/* Smooth infinite marquee ticker */
+@keyframes marqueeTrack {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeTrack 34s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Native dialog backdrop styling for Privacy Policy */
 dialog::backdrop {
   background: rgba(17, 19, 21, 0.78);
   backdrop-filter: blur(4px);
@@ -48,6 +68,9 @@ dialog[open] {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
   }
   dialog[open] {
     animation: none;

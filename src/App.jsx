@@ -10,13 +10,32 @@ import Lookbook from './components/Lookbook';
 import Reviews from './components/Reviews';
 import BookingSection from './components/BookingSection';
 import Footer from './components/Footer';
+import FloatingSummaryBar from './components/FloatingSummaryBar';
 
 export default function App() {
-  const [selectedService, setSelectedService] = useState(null);
+  const [selectedServices, setSelectedServices] = useState([]);
+
+  const handleToggleService = (service) => {
+    setSelectedServices((prev) => {
+      const exists = prev.some((item) => item.id === service.id);
+      if (exists) {
+        return prev.filter((item) => item.id !== service.id);
+      }
+      return [...prev, service];
+    });
+  };
+
+  const handleClearServices = () => {
+    setSelectedServices([]);
+  };
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-white text-[#111315]">
+      <div
+        className={`min-h-screen bg-white text-[#111315] ${
+          selectedServices.length > 0 ? 'pb-28 sm:pb-24' : ''
+        }`}
+      >
         <ScrollProgress />
         <Navbar />
         <main>
@@ -24,17 +43,22 @@ export default function App() {
           <DividerStrip />
           <About />
           <ServicesMenu
-            selectedService={selectedService}
-            onSelectService={setSelectedService}
+            selectedServices={selectedServices}
+            onToggleService={handleToggleService}
           />
           <Lookbook />
           <Reviews />
           <BookingSection
-            selectedService={selectedService}
-            onClearService={() => setSelectedService(null)}
+            selectedServices={selectedServices}
+            onToggleService={handleToggleService}
+            onClearServices={handleClearServices}
           />
         </main>
         <Footer />
+        <FloatingSummaryBar
+          selectedServices={selectedServices}
+          onClearAll={handleClearServices}
+        />
       </div>
     </MotionConfig>
   );

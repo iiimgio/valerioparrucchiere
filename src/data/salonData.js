@@ -82,62 +82,77 @@ export const SERVICES = [
     category: 'Taglio & Styling',
     name: 'Taglio Sartoriale Uomo',
     duration: '45 min',
+    durationMinutes: 45,
     description:
       'Consulenza personalizzata, shampoo specifico, taglio a forbice e macchinetta, asciugatura e styling finale.',
     price: '€ 25',
+    priceValue: 25,
   },
   {
     id: 'taglio-uomo-barba',
     category: 'Taglio & Styling',
     name: 'Taglio Uomo & Rifinitura Barba',
     duration: '60 min',
+    durationMinutes: 60,
     description:
       'Servizio completo: taglio su misura abbinato alla modellatura della barba con panno caldo e balsamo lenitivo.',
     price: '€ 38',
+    priceValue: 38,
   },
   {
     id: 'modellatura-barba',
     category: 'Barba & Rasatura',
     name: 'Modellatura Barba & Panno Caldo',
     duration: '30 min',
+    durationMinutes: 30,
     description:
       'Definizione dei contorni a rasoio, impacco emolliente con panno caldo e applicazione di olio nutriente.',
     price: '€ 16',
+    priceValue: 16,
   },
   {
     id: 'rasatura-tradizionale',
     category: 'Barba & Rasatura',
     name: "Rasatura Tradizionale all'Italiana",
     duration: '30 min',
+    durationMinutes: 30,
     description:
       'Doppio passaggio a rasoio a mano libera, alternanza panno caldo/freddo e balsamo dopobarba lenitivo.',
     price: '€ 18',
+    priceValue: 18,
   },
   {
     id: 'trattamento-cute',
     category: 'Trattamenti',
     name: 'Trattamento Cute & Massaggio Rilassante',
     duration: '25 min',
+    durationMinutes: 25,
     description:
       'Applicazione di lozione rinforzante o seboregolatrice abbinata a massaggio stimolante e rilassante.',
     price: '€ 15',
+    priceValue: 15,
   },
   {
     id: 'taglio-bimbo-ragazzo',
     category: 'Bambino',
     name: 'Taglio Bimbo / Ragazzo',
     duration: '30 min',
+    durationMinutes: 30,
     description:
       'Taglio preciso, curato e delicato pensato appositamente per bambini e ragazzi in un ambiente sereno.',
     price: '€ 18',
+    priceValue: 18,
   },
 ];
+
+export const GALLERY_FILTERS = ['Tutti', 'Tagli & Styling', 'Barba & Salone'];
 
 export const GALLERY_ITEMS = [
   {
     id: 'gallery-1',
     title: 'Taglio Sartoriale & Sfumatura',
-    category: 'Taglio & Styling',
+    category: 'Tagli & Styling',
+    caption: 'Sfumatura pulita e volumi bilanciati studiati sulla fisionomia del viso.',
     local: '/images/taglio-1.jpg',
     fallback:
       'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=85',
@@ -146,7 +161,8 @@ export const GALLERY_ITEMS = [
   {
     id: 'gallery-2',
     title: 'Precisione a Forbice',
-    category: 'Taglio & Styling',
+    category: 'Tagli & Styling',
+    caption: 'Lavorazione a forbice per una caduta naturale e facile da gestire ogni giorno.',
     local: '/images/taglio-2.jpg',
     fallback:
       'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=85',
@@ -155,7 +171,8 @@ export const GALLERY_ITEMS = [
   {
     id: 'gallery-3',
     title: 'Modellatura Barba & Panno Caldo',
-    category: 'Barba & Rasatura',
+    category: 'Barba & Salone',
+    caption: 'Contorni definiti a rasoio, panno caldo emolliente e olio nutriente.',
     local: '/images/barba-1.jpg',
     fallback:
       'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=900&q=85',
@@ -164,7 +181,8 @@ export const GALLERY_ITEMS = [
   {
     id: 'gallery-4',
     title: 'Styling Naturale Contemporaneo',
-    category: 'Taglio & Styling',
+    category: 'Tagli & Styling',
+    caption: 'Asciugatura e finish opaco leggero per uno stile ordinato e moderno.',
     local: '/images/styling-1.jpg',
     fallback:
       'https://images.unsplash.com/photo-1593702288056-7927b442d0fa?auto=format&fit=crop&w=900&q=85',
@@ -173,7 +191,8 @@ export const GALLERY_ITEMS = [
   {
     id: 'gallery-5',
     title: 'Il Salone in Corso della Giovecca',
-    category: 'Il Salone',
+    category: 'Barba & Salone',
+    caption: 'Ambiente curato, igienizzato e luminoso nel centro di Ferrara.',
     local: '/images/salone-interno.jpg',
     fallback:
       'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=85',
@@ -182,7 +201,8 @@ export const GALLERY_ITEMS = [
   {
     id: 'gallery-6',
     title: 'Cura dei Dettagli',
-    category: 'Barba & Rasatura',
+    category: 'Barba & Salone',
+    caption: 'Strumentazione professionale sterilizzata e rituale tradizionale.',
     local: '/images/hero-valerio.jpg',
     fallback:
       'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=900&q=85',

@@ -13,42 +13,15 @@ import {
   X,
 } from 'lucide-react';
 import { OPENING_HOURS, SALON_INFO } from '../data/salonData';
+import { getLiveOpeningStatus } from '../utils/openingHours';
 
 const EASE = [0.22, 1, 0.36, 1];
 
-function getLiveOpeningStatus() {
-  const now = new Date();
-  const romeParts = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Europe/Rome',
-    weekday: 'short',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  }).formatToParts(now);
-
-  const weekdayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
-  const weekdayStr = romeParts.find((p) => p.type === 'weekday')?.value ?? 'Mon';
-  const hour = Number(romeParts.find((p) => p.type === 'hour')?.value ?? 0);
-  const minute = Number(romeParts.find((p) => p.type === 'minute')?.value ?? 0);
-
-  const currentDayIndex = weekdayMap[weekdayStr] ?? now.getDay();
-  const currentMinutes = hour * 60 + minute;
-
-  const todayEntry = OPENING_HOURS.find((d) => d.dayIndex === currentDayIndex);
-  const isOpen = Boolean(
-    todayEntry?.ranges.some(
-      (range) => currentMinutes >= range.open && currentMinutes < range.close
-    )
-  );
-
-  return {
-    isOpen,
-    currentDayIndex,
-    label: isOpen ? 'Aperto ora' : 'Chiuso ora',
-  };
-}
-
-export default function BookingSection({ selectedService, onClearService }) {
+export default function BookingSection({
+  selectedServices,
+  onToggleService,
+  onClearServices,
+}) {
   const [liveStatus, setLiveStatus] = useState(() => getLiveOpeningStatus());
 
   useEffect(() => {
@@ -57,6 +30,15 @@ export default function BookingSection({ selectedService, onClearService }) {
     }, 60_000);
     return () => clearInterval(interval);
   }, []);
+
+  const totalMinutes = selectedServices.reduce(
+    (sum, s) => sum + (s.durationMinutes || 0),
+    0
+  );
+  const totalPrice = selectedServices.reduce(
+    (sum, s) => sum + (s.priceValue || 0),
+    0
+  );
 
   return (
     <section
@@ -96,40 +78,55 @@ export default function BookingSection({ selectedService, onClearService }) {
                 Prenotazione telefonica consigliata per evitare attese.
               </p>
 
-              {/* Selected Service Summary Box (from ServicesMenu) */}
-              {selectedService && (
+              {/* Synchronized Multi-Service Summary Box */}
+              {selectedServices.length > 0 && (
                 <div className="mt-5 rounded-xl border border-[#9A6B3B]/45 bg-[#FAF8F5] p-4">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-start gap-2.5">
-                      <Scissors
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[#9A6B3B]"
-                        aria-hidden="true"
-                      />
-                      <div>
-                        <p className="text-[11px] font-semibold tracking-wider text-[#9A6B3B] uppercase">
-                          Servizio selezionato
-                        </p>
-                        <p className="mt-0.5 font-heading text-base font-semibold text-[#111315]">
-                          {selectedService.name}
-                        </p>
-                        <p className="mt-0.5 text-xs text-[#5A606B]">
-                          Durata stimata: {selectedService.duration} • Indicativo{' '}
-                          <span className="font-semibold text-[#9A6B3B]">
-                            {selectedService.price}
-                          </span>
-                        </p>
-                      </div>
-                    </div>
-                    {onClearService && (
-                      <button
-                        type="button"
-                        onClick={onClearService}
-                        aria-label="Rimuovi servizio selezionato"
-                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#5A606B] transition-colors hover:bg-[#E4E7EC]/60 hover:text-[#111315]"
+                  <div className="flex items-center justify-between gap-2 border-b border-[#E4E7EC] pb-2.5">
+                    <span className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-wider text-[#9A6B3B] uppercase">
+                      <Scissors className="h-3.5 w-3.5" aria-hidden="true" />
+                      Il tuo riepilogo ({selectedServices.length})
+                    </span>
+                    <button
+                      type="button"
+                      onClick={onClearServices}
+                      className="text-xs font-medium text-[#5A606B] underline underline-offset-2 hover:text-[#111315]"
+                    >
+                      Azzera
+                    </button>
+                  </div>
+
+                  <ul className="mt-2.5 space-y-2">
+                    {selectedServices.map((service) => (
+                      <li
+                        key={service.id}
+                        className="flex items-center justify-between gap-2 text-sm"
                       >
-                        <X className="h-4 w-4" aria-hidden="true" />
-                      </button>
-                    )}
+                        <span className="font-medium text-[#111315]">
+                          {service.name}
+                        </span>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <span className="text-xs font-semibold text-[#9A6B3B]">
+                            {service.price}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => onToggleService(service)}
+                            aria-label={`Rimuovi ${service.name}`}
+                            className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[#5A606B] hover:bg-[#E4E7EC] hover:text-[#111315]"
+                          >
+                            <X className="h-3.5 w-3.5" aria-hidden="true" />
+                          </button>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-3 flex items-center justify-between border-t border-[#E4E7EC] pt-2.5 text-xs text-[#5A606B]">
+                    <span>Durata stimata: ~{totalMinutes} min</span>
+                    <span className="font-heading text-sm font-bold text-[#111315]">
+                      Totale indicativo:{' '}
+                      <span className="text-[#9A6B3B]">€ {totalPrice}</span>
+                    </span>
                   </div>
                 </div>
               )}
@@ -210,7 +207,7 @@ export default function BookingSection({ selectedService, onClearService }) {
             </ul>
           </div>
 
-          {/* Right Card: WHITE (#FFFFFF) Weekly Opening Hours + Live Status */}
+          {/* Right Card: WHITE (#FFFFFF) Weekly Opening Hours + Live Next Opening Badge */}
           <div className="rounded-2xl border border-[#E4E7EC] bg-white p-6 sm:p-8 lg:col-span-6">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E7EC] pb-5">
               <div className="flex items-center gap-2.5">
@@ -220,40 +217,52 @@ export default function BookingSection({ selectedService, onClearService }) {
                 </h3>
               </div>
 
-              {/* Live Badge (Europe/Rome, handles Thursday 12:30-15:00 break) */}
+              {/* Dynamic Status Badge with Closing / Next Opening Time */}
               <span
                 aria-live="polite"
                 className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold ${
                   liveStatus.isOpen
                     ? 'border border-emerald-200 bg-emerald-50 text-emerald-800'
-                    : 'border border-[#E4E7EC] bg-[#F5F6F8] text-[#5A606B]'
+                    : liveStatus.isLunchBreak
+                      ? 'border border-amber-200 bg-amber-50 text-amber-800'
+                      : 'border border-[#E4E7EC] bg-[#F5F6F8] text-[#5A606B]'
                 }`}
               >
-                <span
-                  className={`h-2 w-2 rounded-full ${
-                    liveStatus.isOpen ? 'bg-emerald-600' : 'bg-[#5A606B]'
-                  }`}
-                  aria-hidden="true"
-                />
-                {liveStatus.label}
+                <span className="relative flex h-2 w-2" aria-hidden="true">
+                  {liveStatus.isOpen && (
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  )}
+                  <span
+                    className={`relative inline-flex h-2 w-2 rounded-full ${
+                      liveStatus.isOpen
+                        ? 'bg-emerald-600'
+                        : liveStatus.isLunchBreak
+                          ? 'bg-amber-500'
+                          : 'bg-[#5A606B]'
+                    }`}
+                  />
+                </span>
+                {liveStatus.badgeLabel}
               </span>
             </div>
 
-            <dl className="mt-5 divide-y divide-[#E4E7EC] text-sm">
+            <dl className="mt-4 space-y-1 text-sm">
               {OPENING_HOURS.map((day) => {
                 const isToday = day.dayIndex === liveStatus.currentDayIndex;
                 const isClosed = day.ranges.length === 0;
                 return (
                   <div
                     key={day.label}
-                    className={`flex flex-wrap items-center justify-between gap-2 py-3 ${
-                      isToday ? 'font-semibold text-[#111315]' : 'text-[#5A606B]'
+                    className={`flex flex-wrap items-center justify-between gap-2 rounded-lg px-3 py-3 transition-colors ${
+                      isToday
+                        ? 'bg-[#F5F6F8] font-semibold text-[#111315]'
+                        : 'border-b border-[#E4E7EC]/70 text-[#5A606B] last:border-b-0'
                     }`}
                   >
                     <dt className="flex items-center gap-2">
                       <span>{day.label}</span>
                       {isToday && (
-                        <span className="rounded-full bg-[#F5F6F8] px-2 py-0.5 text-[10px] font-semibold tracking-wider text-[#9A6B3B] uppercase">
+                        <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold tracking-wider text-[#9A6B3B] ring-1 ring-[#E4E7EC] uppercase">
                           Oggi
                         </span>
                       )}

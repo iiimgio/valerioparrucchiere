@@ -1,58 +1,55 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { GALLERY_ITEMS } from '../data/salonData';
+import { GALLERY_FILTERS, GALLERY_ITEMS } from '../data/salonData';
 
 const EASE = [0.22, 1, 0.36, 1];
 
 export default function Lookbook() {
-  const [selectedIndex, setSelectedIndex] = useState(null);
-  const dialogRef = useRef(null);
+  const [activeFilter, setActiveFilter] = useState('Tutti');
+  const [selectedId, setSelectedId] = useState(null);
 
-  const selectedItem =
-    selectedIndex !== null ? GALLERY_ITEMS[selectedIndex] : null;
+  const filteredItems =
+    activeFilter === 'Tutti'
+      ? GALLERY_ITEMS
+      : GALLERY_ITEMS.filter((item) => item.category === activeFilter);
 
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    if (selectedIndex !== null) {
-      if (!dialog.open) dialog.showModal();
-    } else if (dialog.open) {
-      dialog.close();
-    }
-  }, [selectedIndex]);
+  const selectedIndex =
+    selectedId !== null
+      ? filteredItems.findIndex((item) => item.id === selectedId)
+      : -1;
+  const selectedItem = selectedIndex >= 0 ? filteredItems[selectedIndex] : null;
 
   useEffect(() => {
-    if (selectedIndex === null) return;
+    if (!selectedItem) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const onKeyDown = (event) => {
-      if (event.key === 'ArrowRight') {
-        setSelectedIndex((prev) =>
-          prev === null ? null : (prev + 1) % GALLERY_ITEMS.length
-        );
+      if (event.key === 'Escape') {
+        setSelectedId(null);
+      } else if (event.key === 'ArrowRight') {
+        const nextIndex = (selectedIndex + 1) % filteredItems.length;
+        setSelectedId(filteredItems[nextIndex].id);
       } else if (event.key === 'ArrowLeft') {
-        setSelectedIndex((prev) =>
-          prev === null
-            ? null
-            : (prev - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length
-        );
+        const prevIndex =
+          (selectedIndex - 1 + filteredItems.length) % filteredItems.length;
+        setSelectedId(filteredItems[prevIndex].id);
       }
     };
+
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedIndex]);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selectedItem, selectedIndex, filteredItems]);
 
   const handleImageError = (fallbackUrl) => (event) => {
     const img = event.currentTarget;
     if (img.dataset.fallbackApplied) return;
     img.dataset.fallbackApplied = 'true';
     img.src = fallbackUrl;
-  };
-
-  const handleBackdropClick = (event) => {
-    if (event.target === dialogRef.current) {
-      setSelectedIndex(null);
-    }
   };
 
   return (
@@ -67,118 +64,191 @@ export default function Lookbook() {
         transition={{ duration: 0.55, ease: EASE }}
         className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"
       >
-        {/* Header */}
-        <div className="max-w-xl">
-          <p className="text-xs font-semibold tracking-[0.16em] text-[#9A6B3B] uppercase">
-            Galleria
-          </p>
-          <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#111315] sm:text-4xl">
-            Lavori e ambiente del salone.
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#5A606B] sm:text-base">
-            Clicca su una fotografia per ingrandirla.
-          </p>
+        {/* Header + Animated Filters */}
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="max-w-xl">
+            <p className="text-xs font-semibold tracking-[0.16em] text-[#9A6B3B] uppercase">
+              Galleria
+            </p>
+            <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#111315] sm:text-4xl">
+              Lavori e ambiente del salone.
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-[#5A606B] sm:text-base">
+              Filtra per categoria o clicca su una fotografia per aprirla in formato
+              ingrandito.
+            </p>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Filtra la galleria fotografica"
+            className="flex flex-wrap gap-2"
+          >
+            {GALLERY_FILTERS.map((filter) => {
+              const isActive = activeFilter === filter;
+              return (
+                <button
+                  key={filter}
+                  role="tab"
+                  type="button"
+                  aria-selected={isActive}
+                  onClick={() => {
+                    setActiveFilter(filter);
+                    setSelectedId(null);
+                  }}
+                  className={`relative inline-flex min-h-[44px] items-center justify-center rounded-full px-5 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A6B3B] ${
+                    isActive
+                      ? 'text-white'
+                      : 'border border-[#E4E7EC] bg-white text-[#111315] hover:border-[#111315]'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="lookbookFilter"
+                      transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-[#111315]"
+                    />
+                  )}
+                  <span className="relative z-10">{filter}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Clean 2-col mobile / 3-col desktop square grid with cinematic hover zoom */}
-        <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
-          {GALLERY_ITEMS.map((item, index) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setSelectedIndex(index)}
-              aria-label={`Ingrandisci: ${item.title}`}
-              className="group flex flex-col overflow-hidden rounded-xl border border-[#E4E7EC] bg-white text-left transition-colors hover:border-[#9A6B3B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A6B3B]"
-            >
-              <div className="aspect-square w-full overflow-hidden bg-[#F5F6F8]">
-                <img
-                  src={item.local}
-                  onError={handleImageError(item.fallback)}
-                  alt={item.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-              </div>
-              <div className="px-3.5 py-3 sm:px-4">
-                <p className="text-xs font-medium text-[#9A6B3B]">{item.category}</p>
-                <p className="mt-0.5 font-heading text-sm font-semibold text-[#111315] sm:text-base">
-                  {item.title}
-                </p>
-              </div>
-            </button>
-          ))}
-        </div>
+        {/* Fluid Animated Grid with AnimatePresence mode="popLayout" */}
+        <motion.div
+          layout
+          className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6"
+        >
+          <AnimatePresence mode="popLayout">
+            {filteredItems.map((item) => (
+              <motion.button
+                key={item.id}
+                layout
+                initial={{ opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.94 }}
+                transition={{ duration: 0.28, ease: EASE }}
+                type="button"
+                onClick={() => setSelectedId(item.id)}
+                aria-label={`Ingrandisci: ${item.title}`}
+                className="group flex flex-col overflow-hidden rounded-xl border border-[#E4E7EC] bg-white text-left transition-colors hover:border-[#9A6B3B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A6B3B]"
+              >
+                <div className="aspect-square w-full overflow-hidden bg-[#F5F6F8]">
+                  <img
+                    src={item.local}
+                    onError={handleImageError(item.fallback)}
+                    alt={item.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                </div>
+                <div className="px-3.5 py-3 sm:px-4">
+                  <p className="text-xs font-medium text-[#9A6B3B]">{item.category}</p>
+                  <p className="mt-0.5 font-heading text-sm font-semibold text-[#111315] sm:text-base">
+                    {item.title}
+                  </p>
+                </div>
+              </motion.button>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </motion.div>
 
-      {/* Native Accessible Lightbox */}
-      <dialog
-        ref={dialogRef}
-        onClose={() => setSelectedIndex(null)}
-        onClick={handleBackdropClick}
-        aria-label={selectedItem ? selectedItem.title : 'Anteprima Galleria'}
-        className="m-auto w-[min(94vw,48rem)] overflow-hidden rounded-2xl border border-[#E4E7EC] bg-white p-0 text-[#111315] shadow-2xl"
-      >
+      {/* Animated Interactive Lightbox Modal */}
+      <AnimatePresence>
         {selectedItem && (
-          <div>
-            <div className="relative bg-[#111315]">
-              <img
-                src={selectedItem.local}
-                onError={handleImageError(selectedItem.fallback)}
-                alt={selectedItem.alt}
-                className="max-h-[70vh] w-full object-contain"
-              />
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedItem.title}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setSelectedId(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#111315]/80 p-4 backdrop-blur-sm"
+          >
+            <motion.div
+              key={selectedItem.id}
+              initial={{ opacity: 0, scale: 0.94, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 8 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-3xl overflow-hidden rounded-2xl border border-[#E4E7EC] bg-white text-[#111315] shadow-2xl"
+            >
+              <div className="relative bg-[#111315]">
+                <img
+                  src={selectedItem.local}
+                  onError={handleImageError(selectedItem.fallback)}
+                  alt={selectedItem.alt}
+                  className="max-h-[68vh] w-full object-contain"
+                />
 
-              <button
-                type="button"
-                onClick={() => setSelectedIndex(null)}
-                aria-label="Chiudi anteprima"
-                className="absolute top-3 right-3 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-[#111315]/80 text-white transition-colors hover:bg-[#9A6B3B]"
-              >
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedId(null)}
+                  aria-label="Chiudi anteprima"
+                  className="absolute top-3 right-3 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-[#111315]/80 text-white transition-colors hover:bg-[#9A6B3B]"
+                >
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
 
-              <button
-                type="button"
-                onClick={() =>
-                  setSelectedIndex(
-                    (selectedIndex - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length
-                  )
-                }
-                aria-label="Foto precedente"
-                className="absolute top-1/2 left-3 -translate-y-1/2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-[#111315]/80 text-white transition-colors hover:bg-[#9A6B3B]"
-              >
-                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-              </button>
+                {filteredItems.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const prevIndex =
+                          (selectedIndex - 1 + filteredItems.length) %
+                          filteredItems.length;
+                        setSelectedId(filteredItems[prevIndex].id);
+                      }}
+                      aria-label="Foto precedente"
+                      className="absolute top-1/2 left-3 -translate-y-1/2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-[#111315]/80 text-white transition-colors hover:bg-[#9A6B3B]"
+                    >
+                      <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                    </button>
 
-              <button
-                type="button"
-                onClick={() =>
-                  setSelectedIndex((selectedIndex + 1) % GALLERY_ITEMS.length)
-                }
-                aria-label="Foto successiva"
-                className="absolute top-1/2 right-3 -translate-y-1/2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-[#111315]/80 text-white transition-colors hover:bg-[#9A6B3B]"
-              >
-                <ChevronRight className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
-
-            <div className="flex items-center justify-between gap-4 px-5 py-4">
-              <div>
-                <p className="text-xs font-medium text-[#9A6B3B]">
-                  {selectedItem.category}
-                </p>
-                <h3 className="font-heading text-lg font-semibold text-[#111315]">
-                  {selectedItem.title}
-                </h3>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const nextIndex =
+                          (selectedIndex + 1) % filteredItems.length;
+                        setSelectedId(filteredItems[nextIndex].id);
+                      }}
+                      aria-label="Foto successiva"
+                      className="absolute top-1/2 right-3 -translate-y-1/2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-[#111315]/80 text-white transition-colors hover:bg-[#9A6B3B]"
+                    >
+                      <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                    </button>
+                  </>
+                )}
               </div>
-              <span className="text-xs font-medium text-[#5A606B]">
-                {selectedIndex + 1} / {GALLERY_ITEMS.length}
-              </span>
-            </div>
-          </div>
+
+              <div className="flex flex-col justify-between gap-2 px-5 py-4 sm:flex-row sm:items-center">
+                <div>
+                  <p className="text-xs font-semibold text-[#9A6B3B]">
+                    {selectedItem.category}
+                  </p>
+                  <h3 className="font-heading text-lg font-bold text-[#111315]">
+                    {selectedItem.title}
+                  </h3>
+                  <p className="mt-0.5 text-xs text-[#5A606B] sm:text-sm">
+                    {selectedItem.caption}
+                  </p>
+                </div>
+                <span className="shrink-0 rounded-full bg-[#F5F6F8] px-3 py-1 text-xs font-semibold text-[#5A606B]">
+                  {selectedIndex + 1} / {filteredItems.length}
+                </span>
+              </div>
+            </motion.div>
+          </motion.div>
         )}
-      </dialog>
+      </AnimatePresence>
     </section>
   );
 }
