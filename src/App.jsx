@@ -5,7 +5,9 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import DividerStrip from './components/DividerStrip';
 import About from './components/About';
+import EditorialDivider from './components/EditorialDivider';
 import MethodSection from './components/MethodSection';
+import StyleAdvisor from './components/StyleAdvisor';
 import ServicesMenu from './components/ServicesMenu';
 import Lookbook from './components/Lookbook';
 import ProductsSection from './components/ProductsSection';
@@ -45,14 +47,21 @@ export default function App() {
           <Hero />
           <DividerStrip />
           <About />
+          <EditorialDivider bgClass="bg-white" />
           <MethodSection />
+          <StyleAdvisor
+            selectedServices={selectedServices}
+            onToggleService={handleToggleService}
+          />
           <ServicesMenu
             selectedServices={selectedServices}
             onToggleService={handleToggleService}
           />
           <Lookbook />
+          <EditorialDivider bgClass="bg-white" />
           <ProductsSection />
           <Reviews />
+          <EditorialDivider bgClass="bg-[#F5F6F8]" />
           <FaqSection />
           <BookingSection
             selectedServices={selectedServices}

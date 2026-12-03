@@ -1,12 +1,37 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Clock, Plus } from 'lucide-react';
+import { Check, Clock, Droplets, Flame, Plus, Scissors, Smile } from 'lucide-react';
 import { SERVICE_CATEGORIES, SERVICES } from '../data/salonData';
+import BarberHeritageBar from './BarberHeritageBar';
 
 const EASE = [0.22, 1, 0.36, 1];
 
+const CRAFT_TAGS = {
+  'Taglio & Styling': {
+    label: 'Forbice & Pettine',
+    icon: Scissors,
+    isScissors: true,
+  },
+  'Barba & Rasatura': {
+    label: 'Rasoio & Panno Caldo',
+    icon: Flame,
+    isScissors: false,
+  },
+  Trattamenti: {
+    label: 'Cura Cute',
+    icon: Droplets,
+    isScissors: false,
+  },
+  Bambino: {
+    label: 'Taglio Bimbo',
+    icon: Smile,
+    isScissors: false,
+  },
+};
+
 export default function ServicesMenu({ selectedServices, onToggleService }) {
   const [activeCategory, setActiveCategory] = useState('Tutti');
+  const [hoveredId, setHoveredId] = useState(null);
 
   const filteredServices =
     activeCategory === 'Tutti'
@@ -24,12 +49,15 @@ export default function ServicesMenu({ selectedServices, onToggleService }) {
         transition={{ duration: 0.55, ease: EASE }}
         className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10"
       >
-        {/* Header */}
+        {/* Header with Barber Heritage Bar */}
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-xl">
-            <p className="text-xs font-semibold tracking-[0.16em] text-[#9A6B3B] uppercase">
-              Listino Servizi
-            </p>
+            <div className="flex items-center gap-3">
+              <p className="text-xs font-semibold tracking-[0.16em] text-[#9A6B3B] uppercase">
+                Listino Servizi
+              </p>
+              <BarberHeritageBar className="w-16" />
+            </div>
             <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#111315] sm:text-4xl">
               Componi il tuo trattamento su misura.
             </h2>
@@ -77,11 +105,15 @@ export default function ServicesMenu({ selectedServices, onToggleService }) {
           })}
         </div>
 
-        {/* Multi-Select Service Cards */}
+        {/* Multi-Select Service Cards with Technical Craft Tags */}
         <motion.div layout className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
           <AnimatePresence mode="popLayout">
             {filteredServices.map((service) => {
               const isSelected = selectedIds.has(service.id);
+              const isHovered = hoveredId === service.id;
+              const craft = CRAFT_TAGS[service.category] ?? CRAFT_TAGS['Taglio & Styling'];
+              const CraftIcon = craft.icon;
+
               return (
                 <motion.button
                   key={service.id}
@@ -91,6 +123,8 @@ export default function ServicesMenu({ selectedServices, onToggleService }) {
                   exit={{ opacity: 0, scale: 0.98 }}
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.99 }}
+                  onHoverStart={() => setHoveredId(service.id)}
+                  onHoverEnd={() => setHoveredId(null)}
                   transition={{ duration: 0.2, ease: EASE }}
                   type="button"
                   onClick={() => onToggleService(service)}
@@ -103,16 +137,33 @@ export default function ServicesMenu({ selectedServices, onToggleService }) {
                 >
                   <div className="flex w-full items-start justify-between gap-4">
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        <h3 className="font-heading text-lg font-semibold text-[#111315]">
-                          {service.name}
-                        </h3>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="inline-flex items-center gap-1.5 rounded-md border border-[#E4E7EC] bg-[#F5F6F8] px-2 py-0.5 text-[11px] font-medium text-[#5A606B]">
+                          <motion.span
+                            animate={
+                              isHovered && craft.isScissors
+                                ? { rotate: [0, -20, 8, -12, 0] }
+                                : isHovered
+                                  ? { scale: 1.15 }
+                                  : { rotate: 0, scale: 1 }
+                            }
+                            transition={{ duration: 0.35 }}
+                            className="inline-flex text-[#9A6B3B]"
+                          >
+                            <CraftIcon className="h-3 w-3" aria-hidden="true" />
+                          </motion.span>
+                          {craft.label}
+                        </span>
                         <span className="inline-flex items-center gap-1 rounded-full bg-[#F5F6F8] px-2.5 py-0.5 text-xs font-medium text-[#9A6B3B]">
                           <Clock className="h-3 w-3" aria-hidden="true" />
                           {service.duration}
                         </span>
                       </div>
-                      <p className="mt-2 text-sm leading-relaxed text-[#5A606B]">
+
+                      <h3 className="mt-2.5 font-heading text-lg font-semibold text-[#111315]">
+                        {service.name}
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#5A606B]">
                         {service.description}
                       </p>
                     </div>

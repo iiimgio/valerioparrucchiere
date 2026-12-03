@@ -5,6 +5,15 @@ import { GALLERY_FILTERS, GALLERY_ITEMS } from '../data/salonData';
 
 const EASE = [0.22, 1, 0.36, 1];
 
+const GALLERY_BADGES = {
+  'gallery-1': 'Sfumatura Bassa',
+  'gallery-2': 'Taglio Forbice',
+  'gallery-3': 'Rituale Barba',
+  'gallery-4': 'Finish Opaco',
+  'gallery-5': 'Ambiente Salone',
+  'gallery-6': 'Cura Dettagli',
+};
+
 export default function Lookbook() {
   const [activeFilter, setActiveFilter] = useState('Tutti');
   const [selectedId, setSelectedId] = useState(null);
@@ -135,7 +144,7 @@ export default function Lookbook() {
                 aria-label={`Ingrandisci: ${item.title}`}
                 className="group flex flex-col overflow-hidden rounded-xl border border-[#E4E7EC] bg-white text-left transition-colors hover:border-[#9A6B3B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A6B3B]"
               >
-                <div className="aspect-square w-full overflow-hidden bg-[#F5F6F8]">
+                <div className="relative aspect-square w-full overflow-hidden bg-[#F5F6F8]">
                   <img
                     src={item.local}
                     onError={handleImageError(item.fallback)}
@@ -144,6 +153,24 @@ export default function Lookbook() {
                     decoding="async"
                     className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
+
+                  {/* 4 Sartorial Bronze Corner Viewfinders (reveal on hover) */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-3 scale-95 opacity-0 transition-all duration-300 ease-out group-hover:scale-100 group-hover:opacity-100"
+                  >
+                    <span className="absolute top-0 left-0 h-3.5 w-3.5 border-t-2 border-l-2 border-[#9A6B3B]" />
+                    <span className="absolute top-0 right-0 h-3.5 w-3.5 border-t-2 border-r-2 border-[#9A6B3B]" />
+                    <span className="absolute bottom-0 left-0 h-3.5 w-3.5 border-b-2 border-l-2 border-[#9A6B3B]" />
+                    <span className="absolute right-0 bottom-0 h-3.5 w-3.5 border-r-2 border-b-2 border-[#9A6B3B]" />
+                  </div>
+
+                  {/* Discrete Technical Editorial Badge */}
+                  {GALLERY_BADGES[item.id] && (
+                    <span className="pointer-events-none absolute bottom-2.5 left-2.5 rounded-md border border-[#E4E7EC]/80 bg-white/92 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-[#111315] backdrop-blur-sm uppercase">
+                      {GALLERY_BADGES[item.id]}
+                    </span>
+                  )}
                 </div>
                 <div className="px-3.5 py-3 sm:px-4">
                   <p className="text-xs font-medium text-[#9A6B3B]">{item.category}</p>

@@ -207,13 +207,13 @@ export default function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* Right Column (5 cols) — Parallax Vertical Portrait with Animated Frame */}
+          {/* Right Column (5 cols) — Parallax Vertical Portrait with Rotating Editorial Seal */}
           <div className="lg:col-span-5">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, ease: EASE }}
-              className="rounded-2xl border border-[#E4E7EC] bg-[#F5F6F8] p-2 shadow-[0_12px_32px_rgba(17,19,21,0.06)]"
+              className="relative rounded-2xl border border-[#E4E7EC] bg-[#F5F6F8] p-2 shadow-[0_12px_32px_rgba(17,19,21,0.06)]"
             >
               <div className="aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#F5F6F8]">
                 <motion.img
@@ -228,6 +228,40 @@ export default function Hero() {
                   decoding="async"
                   className="h-full w-full object-cover object-center will-change-transform"
                 />
+              </div>
+
+              {/* Rotating Circular Editorial Seal (96x96) */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-4 -left-3 z-10 flex h-24 w-24 items-center justify-center rounded-full border border-[#E4E7EC] bg-white shadow-[0_8px_24px_rgba(17,19,21,0.08)] sm:-bottom-5 sm:-left-5"
+              >
+                <motion.svg
+                  viewBox="0 0 100 100"
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
+                  className="h-[88px] w-[88px]"
+                >
+                  <defs>
+                    <path
+                      id="valerioSealPath"
+                      d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
+                    />
+                  </defs>
+                  <text
+                    fill="#9A6B3B"
+                    fontSize="7.4"
+                    fontWeight="600"
+                    letterSpacing="1.35"
+                    fontFamily="Inter, system-ui, sans-serif"
+                  >
+                    <textPath href="#valerioSealPath" startOffset="0%">
+                      VALERIO PARRUCCHIERE • CORSO DELLA GIOVECCA • FERRARA •
+                    </textPath>
+                  </text>
+                </motion.svg>
+                <span className="absolute font-heading text-sm font-bold tracking-[0.08em] text-[#111315]">
+                  VP
+                </span>
               </div>
             </motion.div>
           </div>

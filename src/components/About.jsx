@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { animate, motion, useInView } from 'framer-motion';
 import { Accessibility, CalendarCheck, CreditCard, Smile } from 'lucide-react';
 import { SALON_INFO } from '../data/salonData';
+import { ScissorsWatermark } from './GroomingWatermarks';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -88,14 +89,15 @@ export default function About() {
   return (
     <section
       id="il-salone"
-      className="border-b border-[#E4E7EC] bg-[#F5F6F8] py-16 md:py-24"
+      className="relative overflow-hidden border-b border-[#E4E7EC] bg-[#F5F6F8] py-16 md:py-24"
     >
+      <ScissorsWatermark className="absolute -right-10 -bottom-10 h-72 w-72 sm:h-80 sm:w-80" />
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.55, ease: EASE }}
-        className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10"
+        className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-10"
       >
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Narrative + 3 Animated Count-Up Metrics */}

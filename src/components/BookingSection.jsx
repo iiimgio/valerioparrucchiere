@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { OPENING_HOURS, SALON_INFO } from '../data/salonData';
 import { getLiveOpeningStatus } from '../utils/openingHours';
+import BarberHeritageBar from './BarberHeritageBar';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -72,6 +73,7 @@ export default function BookingSection({
           {/* Left Column: Contacts & Multi-Service Booking Summary */}
           <div className="flex flex-col justify-between rounded-2xl border border-[#E4E7EC] bg-[#F5F6F8] p-6 sm:p-8 lg:col-span-6">
             <div>
+              <BarberHeritageBar className="mb-4 w-20" />
               <h3 className="font-heading text-xl font-bold text-[#111315]">
                 Contatti e Prenotazione
               </h3>

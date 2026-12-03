@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Droplets, ShieldCheck, Sparkles } from 'lucide-react';
+import { RazorWatermark } from './GroomingWatermarks';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -31,14 +32,15 @@ export default function ProductsSection() {
   return (
     <section
       id="prodotti"
-      className="border-b border-[#E4E7EC] bg-white py-16 md:py-24"
+      className="relative overflow-hidden border-b border-[#E4E7EC] bg-white py-16 md:py-24"
     >
+      <RazorWatermark className="absolute -right-8 -bottom-8 h-60 w-72 sm:right-4 sm:h-64 sm:w-80" />
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.55, ease: EASE }}
-        className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10"
+        className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-10"
       >
         <div className="max-w-2xl">
           <p className="text-xs font-semibold tracking-[0.16em] text-[#9A6B3B] uppercase">
