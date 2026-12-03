@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Clock, ArrowUpRight } from 'lucide-react';
+import { Clock } from 'lucide-react';
 import { SERVICE_CATEGORIES, SERVICES } from '../data/salonData';
 
-export default function ServicesMenu({ onSelectService }) {
+export default function ServicesMenu() {
   const [activeCategory, setActiveCategory] = useState('Tutti');
 
   const filteredServices =
@@ -10,43 +10,29 @@ export default function ServicesMenu({ onSelectService }) {
       ? SERVICES
       : SERVICES.filter((service) => service.category === activeCategory);
 
-  const handleBookClick = (serviceName) => {
-    if (onSelectService) {
-      onSelectService(serviceName);
-    }
-    const bookingEl = document.getElementById('prenota');
-    if (bookingEl) {
-      bookingEl.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
-    <section
-      id="servizi"
-      className="border-y border-[#E5DFD5] bg-[#F2EDE4]/55 py-20 sm:py-24 lg:py-32"
-    >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <section id="servizi" className="bg-white py-16 md:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.26em] text-[#B8925A] uppercase">
-              Servizi & Listino Prezzi
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div className="max-w-xl">
+            <p className="text-xs font-semibold tracking-[0.16em] text-[#9A6B3B] uppercase">
+              Listino Servizi
             </p>
-            <h2 className="mt-3 font-serif text-3xl leading-[1.12] font-medium text-[#1C1B1A] sm:text-4xl lg:text-5xl">
-              Trasparenza e cura in ogni <em className="italic text-[#B8925A]">rituale</em>.
+            <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#111315] sm:text-4xl">
+              Servizi dedicati all’uomo e al bambino.
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#6E6A63]">
-            Ogni servizio include consulenza dedicata e prodotti professionali bio. I prezzi
-            indicati con “da” variano in base a lunghezza e densità del capello.
+          <p className="text-xs text-[#5A606B] sm:text-sm">
+            Prezzi indicativi personalizzabili in salone.
           </p>
         </div>
 
-        {/* Category Filter Tabs (min-h 44px for mobile thumbs) */}
+        {/* Clean Pill Category Filters */}
         <div
           role="tablist"
           aria-label="Filtra servizi per categoria"
-          className="mt-10 flex flex-wrap gap-2.5"
+          className="mt-8 flex flex-wrap gap-2"
         >
           {SERVICE_CATEGORIES.map((category) => {
             const isActive = activeCategory === category;
@@ -57,10 +43,10 @@ export default function ServicesMenu({ onSelectService }) {
                 type="button"
                 aria-selected={isActive}
                 onClick={() => setActiveCategory(category)}
-                className={`inline-flex min-h-[44px] items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B8925A] ${
+                className={`inline-flex min-h-[44px] items-center justify-center rounded-full px-5 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A6B3B] ${
                   isActive
-                    ? 'bg-[#141413] text-[#FAF8F5] shadow-sm'
-                    : 'border border-[#E5DFD5] bg-[#FAF8F5] text-[#1C1B1A] hover:border-[#B8925A] hover:text-[#9E7A45]'
+                    ? 'bg-[#111315] text-white'
+                    : 'border border-[#E4E7EC] bg-[#F5F6F8] text-[#111315] hover:border-[#111315]'
                 }`}
               >
                 {category}
@@ -69,43 +55,32 @@ export default function ServicesMenu({ onSelectService }) {
           })}
         </div>
 
-        {/* Services Grid */}
-        <div className="mt-10 grid grid-cols-1 gap-x-10 gap-y-2 md:grid-cols-2">
+        {/* Clean 2-Column Service Cards */}
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
           {filteredServices.map((service) => (
             <article
               key={service.id}
-              className="group flex flex-col justify-between border-b border-[#E5DFD5] py-6 transition-colors hover:border-[#B8925A]/70"
+              className="flex flex-col justify-between rounded-xl border border-[#E4E7EC] bg-white p-6 transition-colors hover:border-[#9A6B3B]/60"
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <h3 className="font-serif text-2xl font-medium text-[#1C1B1A] transition-colors group-hover:text-[#9E7A45]">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <h3 className="font-heading text-lg font-semibold text-[#111315]">
                       {service.name}
                     </h3>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#FAF8F5] px-2.5 py-0.5 text-xs font-medium text-[#6E6A63] border border-[#E5DFD5]">
-                      <Clock className="h-3 w-3 text-[#B8925A]" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#F5F6F8] px-2.5 py-0.5 text-xs font-medium text-[#5A606B]">
+                      <Clock className="h-3 w-3 text-[#9A6B3B]" aria-hidden="true" />
                       {service.duration}
                     </span>
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed text-[#6E6A63]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#5A606B]">
                     {service.description}
                   </p>
                 </div>
 
-                {/* Right Price & Quick Book */}
-                <div className="flex shrink-0 flex-col items-end gap-2 text-right">
-                  <span className="font-sans text-lg font-semibold tracking-tight text-[#1C1B1A] whitespace-nowrap">
-                    {service.price}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => handleBookClick(service.name)}
-                    className="inline-flex min-h-[36px] items-center gap-1 text-xs font-medium tracking-wide text-[#9E7A45] transition-colors hover:text-[#1C1B1A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B8925A]"
-                  >
-                    Prenota
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                </div>
+                <span className="shrink-0 font-heading text-xl font-bold text-[#111315] whitespace-nowrap">
+                  {service.price}
+                </span>
               </div>
             </article>
           ))}

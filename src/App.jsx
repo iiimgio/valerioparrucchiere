@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -7,24 +6,20 @@ import Lookbook from './components/Lookbook';
 import Reviews from './components/Reviews';
 import BookingSection from './components/BookingSection';
 import Footer from './components/Footer';
-import WhatsAppFloat from './components/WhatsAppFloat';
 
 export default function App() {
-  const [selectedService, setSelectedService] = useState('');
-
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#1C1B1A]">
+    <div className="min-h-screen bg-white text-[#111315]">
       <Navbar />
       <main>
         <Hero />
         <About />
-        <ServicesMenu onSelectService={setSelectedService} />
+        <ServicesMenu />
         <Lookbook />
         <Reviews />
-        <BookingSection selectedService={selectedService} />
+        <BookingSection />
       </main>
       <Footer />
-      <WhatsAppFloat />
     </div>
   );
 }

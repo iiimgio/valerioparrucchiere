@@ -1,22 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
-import { LOOKBOOK_ITEMS } from '../data/salonData';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { GALLERY_ITEMS } from '../data/salonData';
 
 export default function Lookbook() {
   const [selectedIndex, setSelectedIndex] = useState(null);
   const dialogRef = useRef(null);
 
   const selectedItem =
-    selectedIndex !== null ? LOOKBOOK_ITEMS[selectedIndex] : null;
+    selectedIndex !== null ? GALLERY_ITEMS[selectedIndex] : null;
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
     if (selectedIndex !== null) {
-      if (!dialog.open) {
-        dialog.showModal();
-      }
+      if (!dialog.open) dialog.showModal();
     } else if (dialog.open) {
       dialog.close();
     }
@@ -24,22 +22,29 @@ export default function Lookbook() {
 
   useEffect(() => {
     if (selectedIndex === null) return;
-    const handleKeyDown = (event) => {
+    const onKeyDown = (event) => {
       if (event.key === 'ArrowRight') {
         setSelectedIndex((prev) =>
-          prev === null ? null : (prev + 1) % LOOKBOOK_ITEMS.length
+          prev === null ? null : (prev + 1) % GALLERY_ITEMS.length
         );
       } else if (event.key === 'ArrowLeft') {
         setSelectedIndex((prev) =>
           prev === null
             ? null
-            : (prev - 1 + LOOKBOOK_ITEMS.length) % LOOKBOOK_ITEMS.length
+            : (prev - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length
         );
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, [selectedIndex]);
+
+  const handleImageError = (fallbackUrl) => (event) => {
+    const img = event.currentTarget;
+    if (img.dataset.fallbackApplied) return;
+    img.dataset.fallbackApplied = 'true';
+    img.src = fallbackUrl;
+  };
 
   const handleBackdropClick = (event) => {
     if (event.target === dialogRef.current) {
@@ -48,146 +53,119 @@ export default function Lookbook() {
   };
 
   return (
-    <section id="lookbook" className="bg-[#FAF8F5] py-20 sm:py-24 lg:py-32">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <section
+      id="galleria"
+      className="border-y border-[#E4E7EC] bg-[#F5F6F8] py-16 md:py-24"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-          <div className="max-w-xl">
-            <p className="text-xs font-semibold tracking-[0.26em] text-[#B8925A] uppercase">
-              Lookbook
-            </p>
-            <h2 className="mt-3 font-serif text-3xl leading-[1.12] font-medium text-[#1C1B1A] sm:text-4xl lg:text-5xl">
-              Sfumature naturali e linee <em className="italic text-[#B8925A]">senza tempo</em>.
-            </h2>
-          </div>
-          <p className="max-w-sm text-sm leading-relaxed text-[#6E6A63]">
-            Esplora una selezione dei nostri lavori recenti. Clicca su qualsiasi immagine
-            per ingrandirla e scoprire la tecnica eseguita.
+        <div className="max-w-xl">
+          <p className="text-xs font-semibold tracking-[0.16em] text-[#9A6B3B] uppercase">
+            Galleria
+          </p>
+          <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#111315] sm:text-4xl">
+            Lavori e ambiente del salone.
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-[#5A606B] sm:text-base">
+            Clicca su una fotografia per ingrandirla.
           </p>
         </div>
 
-        {/* Responsive Grid: 2 cols mobile/tablet, 3 cols desktop */}
-        <div className="mt-12 grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-3 lg:gap-6">
-          {LOOKBOOK_ITEMS.map((item, index) => (
+        {/* Clean 2-col mobile / 3-col desktop square grid — NO text overlaid on images */}
+        <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
+          {GALLERY_ITEMS.map((item, index) => (
             <button
               key={item.id}
               type="button"
               onClick={() => setSelectedIndex(index)}
-              aria-label={`Apri ${item.title} in formato ingrandito`}
-              className="group relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-[#F2EDE4] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B8925A]"
+              aria-label={`Ingrandisci: ${item.title}`}
+              className="group flex flex-col overflow-hidden rounded-xl border border-[#E4E7EC] bg-white text-left transition-colors hover:border-[#9A6B3B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A6B3B]"
             >
-              <img
-                src={item.image}
-                alt={item.alt}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-              />
-
-              {/* Editorial Hover & Mobile Bottom Gradient */}
-              <div className="absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-[#141413]/85 via-[#141413]/20 to-transparent p-4 sm:p-5 opacity-100 sm:opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-                <div className="flex justify-end">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#141413]/65 text-[#FAF8F5] backdrop-blur-sm">
-                    <Expand className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                </div>
-
-                <div>
-                  <span className="text-[10px] font-medium tracking-[0.22em] text-[#B8925A] uppercase">
-                    {item.category}
-                  </span>
-                  <p className="mt-1 font-serif text-lg sm:text-2xl italic leading-tight text-[#FAF8F5]">
-                    {item.title}
-                  </p>
-                  <p className="mt-1 hidden text-xs text-[#FAF8F5]/75 sm:block">
-                    {item.technique}
-                  </p>
-                </div>
+              <div className="aspect-square w-full overflow-hidden bg-[#F5F6F8]">
+                <img
+                  src={item.local}
+                  onError={handleImageError(item.fallback)}
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="px-3.5 py-3 sm:px-4">
+                <p className="text-xs font-medium text-[#9A6B3B]">{item.category}</p>
+                <p className="mt-0.5 font-heading text-sm font-semibold text-[#111315] sm:text-base">
+                  {item.title}
+                </p>
               </div>
             </button>
           ))}
         </div>
       </div>
 
-      {/* Native Accessible Lightbox Dialog */}
+      {/* Native Accessible Lightbox */}
       <dialog
         ref={dialogRef}
         onClose={() => setSelectedIndex(null)}
         onClick={handleBackdropClick}
-        aria-label={selectedItem ? selectedItem.title : 'Galleria Lookbook'}
-        className="m-auto w-[min(94vw,58rem)] max-h-[92vh] overflow-hidden rounded-2xl border border-white/15 bg-[#141413] p-0 text-[#FAF8F5] shadow-2xl"
+        aria-label={selectedItem ? selectedItem.title : 'Anteprima Galleria'}
+        className="m-auto w-[min(94vw,48rem)] overflow-hidden rounded-2xl border border-[#E4E7EC] bg-white p-0 text-[#111315] shadow-2xl"
       >
         {selectedItem && (
-          <div className="relative flex flex-col md:flex-row">
-            {/* Close Button */}
-            <button
-              type="button"
-              onClick={() => setSelectedIndex(null)}
-              aria-label="Chiudi anteprima"
-              className="absolute top-3.5 right-3.5 z-20 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-[#141413]/80 text-[#FAF8F5] backdrop-blur-sm transition-colors hover:bg-[#B8925A]"
-            >
-              <X className="h-5 w-5" aria-hidden="true" />
-            </button>
-
-            {/* Image Container */}
-            <div className="relative flex-1 bg-black">
+          <div>
+            <div className="relative bg-[#111315]">
               <img
-                src={selectedItem.image}
+                src={selectedItem.local}
+                onError={handleImageError(selectedItem.fallback)}
                 alt={selectedItem.alt}
-                className="max-h-[65vh] w-full object-cover md:max-h-[82vh]"
+                className="max-h-[70vh] w-full object-contain"
               />
 
-              {/* Prev / Next Navigation */}
+              <button
+                type="button"
+                onClick={() => setSelectedIndex(null)}
+                aria-label="Chiudi anteprima"
+                className="absolute top-3 right-3 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-[#111315]/80 text-white transition-colors hover:bg-[#9A6B3B]"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+
               <button
                 type="button"
                 onClick={() =>
                   setSelectedIndex(
-                    (selectedIndex - 1 + LOOKBOOK_ITEMS.length) % LOOKBOOK_ITEMS.length
+                    (selectedIndex - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length
                   )
                 }
-                aria-label="Immagine precedente"
-                className="absolute top-1/2 left-3 -translate-y-1/2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-[#141413]/75 text-[#FAF8F5] backdrop-blur-sm transition-colors hover:bg-[#B8925A]"
+                aria-label="Foto precedente"
+                className="absolute top-1/2 left-3 -translate-y-1/2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-[#111315]/80 text-white transition-colors hover:bg-[#9A6B3B]"
               >
                 <ChevronLeft className="h-5 w-5" aria-hidden="true" />
               </button>
+
               <button
                 type="button"
                 onClick={() =>
-                  setSelectedIndex((selectedIndex + 1) % LOOKBOOK_ITEMS.length)
+                  setSelectedIndex((selectedIndex + 1) % GALLERY_ITEMS.length)
                 }
-                aria-label="Immagine successiva"
-                className="absolute top-1/2 right-3 -translate-y-1/2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-[#141413]/75 text-[#FAF8F5] backdrop-blur-sm transition-colors hover:bg-[#B8925A]"
+                aria-label="Foto successiva"
+                className="absolute top-1/2 right-3 -translate-y-1/2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-[#111315]/80 text-white transition-colors hover:bg-[#9A6B3B]"
               >
                 <ChevronRight className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
-            {/* Technical Caption Sidebar */}
-            <div className="flex flex-col justify-between p-6 md:w-72 lg:w-80">
+            <div className="flex items-center justify-between gap-4 px-5 py-4">
               <div>
-                <p className="text-[11px] font-semibold tracking-[0.24em] text-[#B8925A] uppercase">
+                <p className="text-xs font-medium text-[#9A6B3B]">
                   {selectedItem.category}
                 </p>
-                <h3 className="mt-2 font-serif text-3xl italic text-[#FAF8F5]">
+                <h3 className="font-heading text-lg font-semibold text-[#111315]">
                   {selectedItem.title}
                 </h3>
-                <p className="mt-4 text-sm leading-relaxed text-[#FAF8F5]/75">
-                  {selectedItem.technique}
-                </p>
               </div>
-
-              <div className="mt-6 border-t border-white/10 pt-5">
-                <p className="mb-3 text-xs text-[#FAF8F5]/55">
-                  {selectedIndex + 1} / {LOOKBOOK_ITEMS.length}
-                </p>
-                <a
-                  href="#prenota"
-                  onClick={() => setSelectedIndex(null)}
-                  className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-[#B8925A] px-5 text-sm font-medium text-[#FAF8F5] transition-colors hover:bg-[#9E7A45]"
-                >
-                  Richiedi questo stile
-                </a>
-              </div>
+              <span className="text-xs font-medium text-[#5A606B]">
+                {selectedIndex + 1} / {GALLERY_ITEMS.length}
+              </span>
             </div>
           </div>
         )}

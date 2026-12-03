@@ -1,96 +1,79 @@
+import { Accessibility, CalendarCheck, CreditCard, Smile } from 'lucide-react';
 import { SALON_INFO } from '../data/salonData';
 
-const STATS = [
+const HIGHLIGHTS = [
   {
-    value: '10+',
-    label: 'Anni di Esperienza',
-    detail: 'Formazione continua in taglio sartoriale e colorimetria avanzata.',
+    icon: CalendarCheck,
+    title: 'Prenotazione Consigliata',
+    description:
+      'Lavoriamo principalmente su appuntamento per garantirti puntualità, zero attese e tutta la calma necessaria.',
   },
   {
-    value: '100%',
-    label: 'Consulenza Personalizzata',
-    detail: 'Analisi morfologica del viso e diagnosi della cute prima di ogni servizio.',
+    icon: CreditCard,
+    title: 'Pagamenti Carte & NFC',
+    description:
+      'Accettiamo carte di credito, carte di debito e pagamenti contactless tramite smartphone e smartwatch.',
   },
   {
-    value: 'Bio',
-    label: 'Prodotti Bio & Cruelty-Free',
-    detail: 'Formule professionali senza ammoniaca, delicate sulla fibra e sull’ambiente.',
+    icon: Accessibility,
+    title: 'Ingresso Accessibile',
+    description:
+      'Salone a piano strada con ingresso comodamente accessibile anche in sedia a rotelle.',
+  },
+  {
+    icon: Smile,
+    title: 'Taglio Bimbi & Ragazzi',
+    description:
+      'Ambiente sereno e attenzione dedicata anche ai più piccoli, con tagli curati e confortevoli.',
   },
 ];
 
 export default function About() {
   return (
     <section
-      id="chi-siamo"
-      className="bg-[#FAF8F5] py-20 sm:py-24 lg:py-32"
+      id="il-salone"
+      className="border-y border-[#E4E7EC] bg-[#F5F6F8] py-16 md:py-24"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Asymmetric Editorial Photo */}
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Narrative */}
           <div className="lg:col-span-5">
-            <div className="relative">
-              <div className="overflow-hidden rounded-2xl bg-[#F2EDE4]">
-                <img
-                  src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85"
-                  alt={`Interno luminoso e minimalista di ${SALON_INFO.name}`}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[4/5] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
-                />
-              </div>
-              <div className="mt-4 flex items-center justify-between border-t border-[#E5DFD5] pt-3 text-xs tracking-wider text-[#6E6A63] uppercase">
-                <span>Atelier Contemporaneo</span>
-                <span>{SALON_INFO.city}</span>
-              </div>
-            </div>
+            <p className="text-xs font-semibold tracking-[0.16em] text-[#9A6B3B] uppercase">
+              Il Salone
+            </p>
+            <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#111315] sm:text-4xl">
+              Cura del dettaglio, puntualità e ascolto.
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-[#5A606B]">
+              In <strong className="font-semibold text-[#111315]">{SALON_INFO.fullName}</strong>{' '}
+              ogni servizio nasce dall’ascolto delle tue esigenze e dal rispetto della
+              fisionomia del viso e della struttura naturale del capello.
+            </p>
+            <p className="mt-3 text-base leading-relaxed text-[#5A606B]">
+              Offriamo un ambiente pulito, ordinato e accogliente in{' '}
+              {SALON_INFO.streetShort} a Ferrara, dove igiene rigorosa, tecnica artigianale
+              e rispetto degli orari sono al centro di ogni appuntamento.
+            </p>
           </div>
 
-          {/* Narrative Copy & 3 Minimalist Metric Boxes */}
-          <div className="lg:col-span-7">
-            <p className="text-xs font-semibold tracking-[0.26em] text-[#B8925A] uppercase">
-              Chi Siamo & Filosofia
-            </p>
-            <h2 className="mt-3 font-serif text-3xl leading-[1.12] font-medium text-[#1C1B1A] sm:text-4xl lg:text-5xl">
-              Un approccio <em className="italic text-[#B8925A]">sartoriale</em> alla
-              salute e alla luce dei tuoi capelli.
-            </h2>
-
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-[#6E6A63]">
-              <p>
-                In <strong className="font-medium text-[#1C1B1A]">{SALON_INFO.name}</strong>{' '}
-                crediamo che un grande taglio o un colore luminoso non debbano mai sembrare
-                artefatti. Ogni appuntamento inizia con un momento di ascolto e un’analisi
-                morfologica del viso, della texture naturale e delle tue abitudini quotidiane.
-              </p>
-              <p>
-                Lavoriamo esclusivamente con formule professionali senza ammoniaca,
-                trattamenti ricostituenti di origine botanica e rituali dedicati al benessere
-                della cute. Perché un capello sano è la base imprescindibile di un’eleganza
-                senza sforzo.
-              </p>
-            </div>
-
-            {/* 3 Minimalist Boxes */}
-            <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {STATS.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="flex flex-col justify-between rounded-xl border border-[#E5DFD5] bg-[#F2EDE4]/65 p-5 transition-colors hover:border-[#B8925A]/60"
-                >
-                  <span className="font-serif text-3xl font-semibold text-[#B8925A] sm:text-4xl">
-                    {stat.value}
-                  </span>
-                  <div className="mt-3">
-                    <h3 className="font-sans text-sm font-semibold text-[#1C1B1A]">
-                      {stat.label}
-                    </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#6E6A63]">
-                      {stat.detail}
-                    </p>
-                  </div>
+          {/* Right 4 Clean White Cards */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+            {HIGHLIGHTS.map(({ icon: Icon, title, description }) => (
+              <article
+                key={title}
+                className="rounded-xl border border-[#E4E7EC] bg-white p-6"
+              >
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#F5F6F8] text-[#9A6B3B]">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
-              ))}
-            </div>
+                <h3 className="mt-4 font-heading text-lg font-semibold text-[#111315]">
+                  {title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#5A606B]">
+                  {description}
+                </p>
+              </article>
+            ))}
           </div>
         </div>
       </div>

@@ -1,0 +1,19 @@
+ISTRUZIONI PER CARICARE LE FOTO REALI DI VALERIO PARRUCCHIERE MASCHILE
+======================================================================
+
+Il sito cerca automaticamente le foto locali in questa cartella (`public/images/`).
+Se un file non è ancora presente, il sito mostra in automatico un'immagine professionale
+di fallback senza errori né riquadri rotti.
+
+Per sostituire le immagini stock con le foto scaricate dalla scheda Google di Valerio,
+salva i file JPG qui dentro usando esattamente questi nomi:
+
+1. hero-valerio.jpg    -> Foto principale nella Hero in cima alla pagina (verticale 4:5 consigliata)
+2. salone-interno.jpg  -> Foto dell'interno del salone (usata nella Galleria)
+3. taglio-1.jpg        -> Galleria: Taglio Sartoriale & Sfumatura
+4. taglio-2.jpg        -> Galleria: Precisione a Forbice
+5. barba-1.jpg         -> Galleria: Modellatura Barba & Panno Caldo
+6. styling-1.jpg       -> Galleria: Styling Naturale Contemporaneo
+
+Dopo aver copiato i file in `public/images/`, ricarica la pagina (o esegui `npm run build`
+per il deploy): le nuove foto appariranno subito sul sito.

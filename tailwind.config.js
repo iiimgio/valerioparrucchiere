@@ -4,18 +4,15 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        heading: ['"Outfit"', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
       },
       colors: {
-        alabaster: '#FAF8F5',
-        sand: '#F2EDE4',
-        obsidian: '#141413',
-        anthracite: '#1C1B1A',
-        taupe: '#6E6A63',
-        champagne: '#B8925A',
-        'champagne-dark': '#9E7A45',
-        linen: '#E5DFD5',
+        graphite: '#111315',
+        slateMuted: '#5A606B',
+        pearl: '#F5F6F8',
+        bronze: '#9A6B3B',
+        line: '#E4E7EC',
       },
     },
   },
