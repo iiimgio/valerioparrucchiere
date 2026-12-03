@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDownRight, CalendarCheck, CreditCard, MapPin, Phone, Star } from 'lucide-react';
 import { SALON_IMAGES, SALON_INFO } from '../data/salonData';
 import { getLiveOpeningStatus } from '../utils/openingHours';
+import { assetUrl } from '../utils/assetUrl';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -221,7 +222,7 @@ export default function Hero() {
                   initial={{ scale: 1.08 }}
                   animate={{ scale: 1.05 }}
                   transition={{ duration: 0.75, ease: EASE }}
-                  src={SALON_IMAGES.hero.local}
+                  src={assetUrl(SALON_IMAGES.hero.local)}
                   onError={handleImageError}
                   alt={SALON_IMAGES.hero.alt}
                   fetchPriority="high"

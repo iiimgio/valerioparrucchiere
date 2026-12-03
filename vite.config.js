@@ -5,6 +5,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     outDir: 'dist',
+    manifest: true,
     assetsInlineLimit: 4096,
     rollupOptions: {
       output: {

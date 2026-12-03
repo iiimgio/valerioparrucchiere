@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { GALLERY_FILTERS, GALLERY_ITEMS } from '../data/salonData';
+import { assetUrl } from '../utils/assetUrl';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -146,7 +147,7 @@ export default function Lookbook() {
               >
                 <div className="relative aspect-square w-full overflow-hidden bg-[#F5F6F8]">
                   <img
-                    src={item.local}
+                    src={assetUrl(item.local)}
                     onError={handleImageError(item.fallback)}
                     alt={item.alt}
                     loading="lazy"
@@ -209,7 +210,7 @@ export default function Lookbook() {
             >
               <div className="relative bg-[#111315]">
                 <img
-                  src={selectedItem.local}
+                  src={assetUrl(selectedItem.local)}
                   onError={handleImageError(selectedItem.fallback)}
                   alt={selectedItem.alt}
                   className="max-h-[68vh] w-full object-contain"
