@@ -148,7 +148,7 @@ export default function Hero() {
               transition={{ duration: 0.75, ease: EASE }}
               className="relative"
             >
-              <div className="rounded-sm border border-[#E2DDD5] bg-[#F2EFE9] p-2">
+              <div>
                 <div className="aspect-[4/5] w-full overflow-hidden rounded-sm bg-[#F2EFE9]">
                   <motion.img
                     style={{ y: imageY }}
