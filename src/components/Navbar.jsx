@@ -77,27 +77,27 @@ export default function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-[#E2DDD5] bg-[#FAF9F6]/90 backdrop-blur-md">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-8 xl:gap-8 xl:px-12">
           <a
             href="#top"
             onClick={() => setIsOpen(false)}
-            className="group flex min-w-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9E7240]"
+            className="group flex shrink-0 items-center gap-3 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9E7240]"
             aria-label={`${SALON_INFO.fullName} — Torna in cima`}
           >
-            <BrandMonogram variant="light" className="h-9 w-9" />
-            <div className="flex min-w-0 flex-col leading-none">
-              <span className="font-heading text-lg font-bold tracking-[0.08em] text-[#121211]">
+            <BrandMonogram variant="light" className="h-9 w-9 shrink-0" />
+            <div className="flex shrink-0 flex-col leading-none whitespace-nowrap">
+              <span className="font-heading text-lg font-bold tracking-[0.08em] whitespace-nowrap text-[#121211]">
                 {SALON_INFO.brandTitle}
               </span>
-              <span className="mt-1.5 truncate font-mono text-[9px] tracking-[0.14em] text-[#57534E] uppercase">
-                {SALON_INFO.brandSubtitle}
+              <span className="mt-1.5 font-mono text-[10px] tracking-[0.14em] whitespace-nowrap text-[#57534E] uppercase">
+                PARRUCCHIERE MASCHILE
               </span>
             </div>
           </a>
 
           <nav
             aria-label="Navigazione principale"
-            className="hidden items-center gap-6 lg:flex xl:gap-8"
+            className="hidden items-center gap-4 lg:flex xl:gap-7"
           >
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
@@ -106,7 +106,7 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative py-2 text-[13px] font-medium tracking-[0.12em] uppercase transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9E7240] ${
+                  className={`relative shrink-0 py-2 text-[11px] font-medium tracking-[0.07em] whitespace-nowrap uppercase transition-colors duration-500 xl:text-[13px] xl:tracking-[0.12em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9E7240] ${
                     isActive ? 'text-[#121211]' : 'text-[#57534E] hover:text-[#121211]'
                   }`}
                 >
@@ -129,10 +129,10 @@ export default function Navbar() {
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.99 }}
               transition={{ duration: 0.4, ease: EASE }}
-              className="group hidden min-h-[44px] items-center justify-center gap-2 rounded-sm bg-[#121211] px-5 py-2.5 text-[13px] font-medium tracking-[0.1em] text-[#FAF9F6] uppercase transition-colors duration-500 hover:bg-[#9E7240] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E7240] lg:inline-flex"
+              className="group hidden min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-sm bg-[#121211] px-4 py-2.5 text-xs font-medium tracking-[0.08em] whitespace-nowrap text-[#FAF9F6] uppercase transition-colors duration-500 hover:bg-[#9E7240] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E7240] lg:inline-flex xl:px-5 xl:text-[13px] xl:tracking-[0.1em]"
             >
-              <Phone className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-              <span>Chiama: {SALON_INFO.phoneShort}</span>
+              <Phone className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+              <span className="whitespace-nowrap">{SALON_INFO.phoneShort}</span>
             </motion.a>
 
             <button
