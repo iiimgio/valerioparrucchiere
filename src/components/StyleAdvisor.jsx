@@ -8,34 +8,34 @@ const EASE = [0.16, 1, 0.3, 1];
 const ADVISOR_OPTIONS = [
   {
     id: 'sfumatura-ordinato',
-    label: 'Sfumatura & Look Ordinato',
+    label: 'Taglio corto e sfumatura',
     serviceId: 'taglio-sartoriale-uomo',
     advice:
-      'Ideale per mantenere contorni puliti e volumi bilanciati grazie al lavoro combinato di macchinetta e forbice, con una ricrescita sempre ordinata.',
+      'Adatto se porti i lati corti e puliti: macchinetta sui fianchi e forbice sopra per una ricrescita ordinata.',
     frequency: 'Ogni 3–4 settimane',
   },
   {
     id: 'taglio-forbice',
-    label: 'Taglio Classico a Forbice',
+    label: 'Taglio classico a forbice',
     serviceId: 'taglio-sartoriale-uomo',
     advice:
-      'Pensato per chi preferisce lunghezze naturali e movimento morbido: taglio interamente scolpito a forbice sulla caduta naturale del capello.',
+      'Se preferisci lunghezze naturali e morbide, lavorato tutto a forbice seguendo il verso dei capelli.',
     frequency: 'Ogni 4–5 settimane',
   },
   {
     id: 'barba-relax',
-    label: 'Barba Scolpita & Relax',
+    label: 'Solo barba e contorni',
     serviceId: 'modellatura-barba',
     advice:
-      'Perfetto per ridefinire le linee di guance e collo a rasoio, ammorbidire il pelo con il panno caldo e nutrire la pelle con oli specifici.',
+      'Per pareggiare la barba, pulire guance e collo a rasoio e ammorbidire la pelle con panno caldo.',
     frequency: 'Ogni 2–3 settimane',
   },
   {
     id: 'taglio-completo',
-    label: 'Taglio Completo (Capelli + Barba)',
+    label: 'Capelli e barba insieme',
     serviceId: 'taglio-uomo-barba',
     advice:
-      'Il percorso completo di Valerio: armonia tra taglio sartoriale e rifinitura della barba con panno caldo in un unico appuntamento dedicato.',
+      'Taglio completo e regolazione barba con panno caldo in un unico appuntamento da un’ora.',
     frequency: 'Ogni 3–4 settimane',
   },
 ];
@@ -61,20 +61,16 @@ export default function StyleAdvisor({ selectedServices, onToggleService }) {
         transition={{ duration: 0.75, ease: EASE }}
         className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12"
       >
-        <p className="font-mono text-xs tracking-[0.14em] text-[#9E7240] uppercase">
-          Consulenza Rapida di Stile
-        </p>
         <h2
           id="style-advisor-title"
-          className="mt-4 max-w-3xl font-heading text-2xl leading-[1.12] font-semibold tracking-[-0.03em] text-[#121211] sm:text-3xl"
+          className="max-w-3xl font-heading text-2xl leading-[1.12] font-semibold tracking-[-0.03em] text-[#121211] sm:text-3xl"
         >
-          Non sai quale servizio scegliere? Trova il trattamento adatto a te.
+          Non sai quale servizio prenotare?
         </h2>
 
-        {/* Boutique underlined tabs */}
         <div
           role="tablist"
-          aria-label="Scegli l'obiettivo del tuo stile"
+          aria-label="Scegli il tipo di servizio"
           className="mt-8 flex flex-wrap gap-x-8 gap-y-1 border-b border-[#E2DDD5]"
         >
           {ADVISOR_OPTIONS.map((option) => {
@@ -114,10 +110,7 @@ export default function StyleAdvisor({ selectedServices, onToggleService }) {
               className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end"
             >
               <div className="lg:col-span-8">
-                <p className="font-mono text-xs tracking-[0.14em] text-[#57534E] uppercase">
-                  Consiglio di Valerio
-                </p>
-                <h3 className="mt-3 font-heading text-xl font-semibold tracking-[-0.03em] text-[#121211] sm:text-2xl">
+                <h3 className="font-heading text-xl font-semibold tracking-[-0.03em] text-[#121211] sm:text-2xl">
                   {matchedService.name}
                 </h3>
                 <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#57534E] sm:text-base">

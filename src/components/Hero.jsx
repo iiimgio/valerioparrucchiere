@@ -92,15 +92,15 @@ export default function Hero() {
               variants={itemVariants}
               className="mt-8 font-heading text-4xl leading-[1.05] font-semibold tracking-[-0.03em] text-[#121211] sm:text-6xl lg:text-[64px]"
             >
-              Taglio sartoriale e cura della barba nel cuore di Ferrara.
+              Taglio maschile e rasatura in Corso della Giovecca.
             </motion.h1>
 
             <motion.p
               variants={itemVariants}
               className="mt-7 max-w-xl text-base leading-relaxed text-[#57534E] sm:text-lg"
             >
-              Precisione artigianale, attenzione ai dettagli e consulenza su misura per lo
-              stile di ogni uomo.
+              Lavoriamo su appuntamento per dedicarti il giusto tempo, con attenzione ai
+              dettagli e senza attese.
             </motion.p>
 
             <motion.div

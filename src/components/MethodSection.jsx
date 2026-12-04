@@ -6,27 +6,27 @@ const EASE = [0.16, 1, 0.3, 1];
 const METHOD_STEPS = [
   {
     number: '01',
-    title: 'Consulenza & Analisi',
+    title: 'Prima di iniziare',
     description:
-      "Valutazione della morfologia del viso, dell'attaccatura e della struttura naturale del capello prima di iniziare.",
+      'Ci confrontiamo su lunghezze, attaccatura e abitudini quotidiane per capire cosa funziona davvero sui tuoi capelli.',
   },
   {
     number: '02',
-    title: 'Taglio Sartoriale',
+    title: 'Forbice e macchinetta',
     description:
-      'Tecnica combinata forbice e macchinetta per sfumature pulite, volumi bilanciati e una ricrescita ordinata nel tempo.',
+      'Taglio pulito e sfumature graduali, pensato perché tenga la forma bene anche dopo tre o quattro settimane.',
   },
   {
     number: '03',
-    title: 'Rituale Barba & Panno Caldo',
+    title: 'Barba e panno caldo',
     description:
-      'Definizione precisa dei contorni a rasoio con impacco emolliente caldo e prodotti lenitivi per rispettare la pelle.',
+      'Regolazione della lunghezza, contorni a rasoio e panno caldo emolliente per lavorare senza irritare la pelle.',
   },
   {
     number: '04',
-    title: 'Styling & Mantenimento',
+    title: 'Rifinitura finale',
     description:
-      'Finitura finale su misura e consigli pratici per gestire facilmente taglio e barba anche a casa.',
+      'Controllo dei dettagli su basette, collo e nuca e asciugatura semplice, facile da rifare a casa ogni mattina.',
   },
 ];
 
@@ -45,11 +45,8 @@ export default function MethodSection() {
         className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-12"
       >
         <div className="max-w-2xl">
-          <p className="font-mono text-xs tracking-[0.14em] text-[#9E7240] uppercase">
-            02 / Il Metodo in Salone
-          </p>
-          <h2 className="mt-5 font-heading text-3xl leading-[1.12] font-semibold tracking-[-0.03em] text-[#121211] sm:text-4xl lg:text-5xl">
-            Quattro fasi sartoriali per un risultato impeccabile.
+          <h2 className="font-heading text-3xl leading-[1.12] font-semibold tracking-[-0.03em] text-[#121211] sm:text-4xl lg:text-5xl">
+            Come lavoriamo in poltrona.
           </h2>
         </div>
 

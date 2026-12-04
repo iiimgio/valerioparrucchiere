@@ -33,7 +33,7 @@ const FAQ_ITEMS = [
     id: 'faq-durata',
     question: 'Quanto dura in media un appuntamento?',
     answer:
-      'Circa 30 minuti per una modellatura barba o taglio bimbo, 45 minuti per il taglio sartoriale uomo e 60 minuti per il servizio combinato taglio + barba.',
+      'Circa 30 minuti per la barba o un taglio bimbo, 45 minuti per il taglio uomo e 60 minuti per taglio e barba insieme.',
   },
 ];
 
@@ -53,11 +53,8 @@ export default function FaqSection() {
       >
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <p className="font-mono text-xs tracking-[0.14em] text-[#9E7240] uppercase">
-              07 / Domande Frequenti
-            </p>
-            <h2 className="mt-5 font-heading text-3xl leading-[1.12] font-semibold tracking-[-0.03em] text-[#121211] sm:text-4xl">
-              Informazioni utili prima della visita.
+            <h2 className="font-heading text-3xl leading-[1.12] font-semibold tracking-[-0.03em] text-[#121211] sm:text-4xl">
+              Domande frequenti.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#57534E] sm:text-base">
               Appuntamenti, pagamenti, accessibilità e durata dei servizi in Corso della

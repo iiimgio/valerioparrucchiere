@@ -69,11 +69,8 @@ export default function Lookbook() {
       >
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs tracking-[0.14em] text-[#9E7240] uppercase">
-              04 / Galleria
-            </p>
-            <h2 className="mt-5 font-heading text-3xl leading-[1.12] font-semibold tracking-[-0.03em] text-[#121211] sm:text-4xl lg:text-5xl">
-              Lavori e ambiente del salone.
+            <h2 className="font-heading text-3xl leading-[1.12] font-semibold tracking-[-0.03em] text-[#121211] sm:text-4xl lg:text-5xl">
+              Qualche lavoro e il salone.
             </h2>
           </div>
 

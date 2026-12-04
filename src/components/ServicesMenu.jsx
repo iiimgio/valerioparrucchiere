@@ -27,18 +27,12 @@ export default function ServicesMenu({ selectedServices, onToggleService }) {
       >
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <div className="flex items-center gap-4">
-              <p className="font-mono text-xs tracking-[0.14em] text-[#9E7240] uppercase">
-                03 / Listino Servizi
-              </p>
-              <BarberHeritageBar className="w-14" />
-            </div>
-            <h2 className="mt-5 font-heading text-3xl leading-[1.12] font-semibold tracking-[-0.03em] text-[#121211] sm:text-4xl lg:text-5xl">
-              Componi il tuo trattamento su misura.
+            <BarberHeritageBar className="mb-4 w-14" />
+            <h2 className="font-heading text-3xl leading-[1.12] font-semibold tracking-[-0.03em] text-[#121211] sm:text-4xl lg:text-5xl">
+              Servizi e prezzi indicativi.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#57534E] sm:text-base">
-              Seleziona uno o più servizi per calcolare durata stimata e totale indicativo
-              prima di chiamare.
+              Seleziona uno o più servizi per vedere durata e totale prima di chiamare.
             </p>
           </div>
           <p className="font-mono text-[11px] tracking-[0.14em] text-[#57534E] uppercase">

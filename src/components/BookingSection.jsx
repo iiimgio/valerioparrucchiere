@@ -45,15 +45,11 @@ export default function BookingSection({
         className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12"
       >
         <div className="max-w-2xl">
-          <p className="font-mono text-xs tracking-[0.14em] text-[#9E7240] uppercase">
-            08 / Dove Siamo, Orari & Contatti
-          </p>
-          <h2 className="mt-5 font-heading text-3xl leading-[1.12] font-semibold tracking-[-0.03em] text-[#121211] sm:text-4xl lg:text-5xl">
-            Prenota il tuo appuntamento a Ferrara.
+          <h2 className="font-heading text-3xl leading-[1.12] font-semibold tracking-[-0.03em] text-[#121211] sm:text-4xl lg:text-5xl">
+            Dove siamo, orari e contatti.
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-[#57534E] sm:text-base">
-            Chiamaci direttamente per verificare la prima disponibilità e raggiungici
-            comodamente in Corso della Giovecca 185/B.
+            Chiamaci per fissare un orario: siamo in Corso della Giovecca 185/B, Ferrara.
           </p>
         </div>
 

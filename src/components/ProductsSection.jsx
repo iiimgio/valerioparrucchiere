@@ -1,30 +1,18 @@
 import { motion } from 'framer-motion';
-import { Droplets, ShieldCheck, Sparkles } from 'lucide-react';
 import { RazorWatermark } from './GroomingWatermarks';
 
 const EASE = [0.16, 1, 0.3, 1];
 
-const PRODUCT_AREAS = [
+const CARE_COLUMNS = [
   {
-    icon: Droplets,
-    title: 'Detersione & Benessere Cute',
+    title: 'Capelli e cute',
     description:
-      'Shampoo delicati ad uso frequente e lozioni specifiche rinforzanti o riequilibranti per mantenere la cute sana e vitale.',
-    tags: ['Uso quotidiano', 'Cute equilibrata', 'Delicato'],
+      'Usiamo shampoo delicati adatti anche a lavaggi frequenti e lozioni specifiche per cute sensibile, sebo o caduta stagionale. Prodotti semplici, efficaci e senza profumazioni invadenti.',
   },
   {
-    icon: Sparkles,
-    title: 'Styling & Definizione',
+    title: 'Barba e rasatura',
     description:
-      "Cere opache, paste modellanti e pomate a base d'acqua per fissare il look senza appesantire o lasciare residui.",
-    tags: ['Effetto naturale', 'Zero residui', 'Tenuta flessibile'],
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Trattamento Barba & Rasatura',
-    description:
-      'Oli nutrienti, balsami ammorbidenti e lozioni dopobarba calmanti per una pelle morbida e priva di irritazioni.',
-    tags: ['Pelle protetta', 'Barba morbida', 'Azione lenitiva'],
+      'Per la barba lavoriamo con saponi emollienti, panno caldo, oli ammorbidenti e dopobarba lenitivi senza alcol aggressivo, così la pelle resta morbida e non si arrossa.',
   },
 ];
 
@@ -43,28 +31,23 @@ export default function ProductsSection() {
         className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-12"
       >
         <div className="max-w-2xl">
-          <p className="font-mono text-xs tracking-[0.14em] text-[#9E7240] uppercase">
-            05 / Cura & Prodotti Professionali
-          </p>
-          <h2 className="mt-5 font-heading text-3xl leading-[1.12] font-semibold tracking-[-0.03em] text-[#121211] sm:text-4xl lg:text-5xl">
-            Formulazioni selezionate per capelli e barba.
+          <h2 className="font-heading text-3xl leading-[1.12] font-semibold tracking-[-0.03em] text-[#121211] sm:text-4xl lg:text-5xl">
+            I prodotti che usiamo in salone.
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-[#57534E] sm:text-base">
-            In salone utilizziamo esclusivamente linee professionali dedicate alla cura
-            maschile, scelte per efficacia, leggerezza e tollerabilità cutanea.
+            Poche linee scelte per esperienza diretta, delicate sulla pelle e pensate per
+            l’uso di tutti i giorni.
           </p>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-3">
-          {PRODUCT_AREAS.map(({ icon: Icon, title, description, tags }) => (
-            <article key={title} className="border-t border-[#E2DDD5] pt-8">
-              <Icon className="h-7 w-7 text-[#9E7240]" strokeWidth={1.25} aria-hidden="true" />
-              <h3 className="mt-6 font-heading text-xl font-semibold tracking-[-0.03em] text-[#121211]">
-                {title}
+        <div className="mt-14 grid grid-cols-1 gap-x-16 gap-y-10 md:grid-cols-2">
+          {CARE_COLUMNS.map((item) => (
+            <article key={item.title} className="border-t border-[#E2DDD5] pt-8">
+              <h3 className="font-heading text-xl font-semibold tracking-[-0.03em] text-[#121211]">
+                {item.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#57534E]">{description}</p>
-              <p className="mt-6 font-mono text-[11px] leading-relaxed tracking-[0.14em] text-[#57534E] uppercase">
-                {tags.join('  /  ')}
+              <p className="mt-3 text-sm leading-relaxed text-[#57534E] sm:text-base">
+                {item.description}
               </p>
             </article>
           ))}

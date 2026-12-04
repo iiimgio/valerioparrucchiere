@@ -114,22 +114,22 @@ add_filter( 'script_loader_tag', 'valerio_script_type_module', 10, 3 );
  */
 function valerio_head_seo_and_schema() {
 	?>
-	<meta name="description" content="Valerio Parrucchiere Maschile in Corso della Giovecca 185/B a Ferrara: taglio sartoriale uomo, modellatura barba, rasatura tradizionale e taglio bimbo. Valutazione 4,7/5 su Google. Prenota al 0532 247321." />
+	<meta name="description" content="Valerio Parrucchiere Maschile in Corso della Giovecca 185/B a Ferrara: taglio uomo a forbice e macchinetta, barba con panno caldo, rasatura tradizionale e taglio bimbo. Valutazione 4,7/5 su Google. Tel. 0532 247321." />
 	<meta name="theme-color" content="#121211" />
 	<meta name="geo.region" content="IT-FE" />
 	<meta name="geo.placename" content="Ferrara" />
 	<meta property="og:type" content="website" />
 	<meta property="og:locale" content="it_IT" />
 	<meta property="og:site_name" content="Valerio Parrucchiere Maschile" />
-	<meta property="og:title" content="Valerio Parrucchiere Maschile | Taglio Uomo e Cura della Barba a Ferrara" />
-	<meta property="og:description" content="Precisione artigianale, taglio sartoriale e cura della barba nel cuore di Ferrara. Corso della Giovecca 185/B — Tel. 0532 247321." />
+	<meta property="og:title" content="Valerio Parrucchiere Maschile | Taglio Uomo e Barba a Ferrara" />
+	<meta property="og:description" content="Taglio uomo, barba con panno caldo e rasatura tradizionale in Corso della Giovecca 185/B a Ferrara — Tel. 0532 247321." />
 	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121211'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='32' fill='%239E7240'%3EV%3C/text%3E%3C/svg%3E" />
 	<script type="application/ld+json">
 	{
 		"@context": "https://schema.org",
 		"@type": "HairSalon",
 		"name": "Valerio Parrucchiere Maschile",
-		"description": "Salone di parrucchiere maschile a Ferrara specializzato in taglio sartoriale uomo, modellatura barba, rasatura tradizionale e taglio bambino.",
+		"description": "Parrucchiere maschile a Ferrara in Corso della Giovecca 185/B: taglio uomo a forbice e macchinetta, barba con panno caldo, rasatura tradizionale e taglio bambino.",
 		"telephone": "+39 0532 247321",
 		"priceRange": "€€",
 		"paymentAccepted": "Cash, Credit Card, Debit Card, NFC Mobile Payments",

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { animate, motion, useInView } from 'framer-motion';
-import { Accessibility, CalendarCheck, CreditCard, Smile } from 'lucide-react';
 import { SALON_INFO } from '../data/salonData';
 import { ScissorsWatermark } from './GroomingWatermarks';
 
@@ -8,28 +7,24 @@ const EASE = [0.16, 1, 0.3, 1];
 
 const HIGHLIGHTS = [
   {
-    icon: CalendarCheck,
-    title: 'Su Appuntamento',
+    title: 'Su appuntamento',
     description:
-      'Lavoriamo principalmente su prenotazione per garantirti puntualità, zero attese e tutta la calma necessaria.',
+      'Prenotando prima rispetti i tuoi tempi ed eviti la fila in salone.',
   },
   {
-    icon: CreditCard,
     title: 'Pagamenti Carte & NFC',
     description:
-      'Contanti, carte di credito, bancomat e pagamenti contactless con smartphone e smartwatch.',
+      'Accettiamo contanti, bancomat, carte di credito e pagamenti con smartphone.',
   },
   {
-    icon: Accessibility,
-    title: 'Ingresso Accessibile',
+    title: 'Ingresso accessibile',
     description:
-      'Ingresso a piano strada, comodamente accessibile anche in sedia a rotelle.',
+      'Il salone è a piano strada con accesso comodo anche in sedia a rotelle.',
   },
   {
-    icon: Smile,
-    title: 'Taglio Bimbi',
+    title: 'Taglio bimbi e ragazzi',
     description:
-      'Ambiente sereno e attenzione dedicata anche ai più piccoli, con tagli curati e confortevoli.',
+      'Tagli ordinati e fatti con pazienza anche per i più piccoli.',
   },
 ];
 
@@ -66,8 +61,8 @@ function AnimatedCounter({ to, decimals = 0, suffix = '' }) {
 
 const STATS = [
   { to: 4.7, decimals: 1, suffix: '/5', label: 'Valutazione Google' },
-  { to: 45, decimals: 0, suffix: '+', label: 'Recensioni verificate' },
-  { to: 100, decimals: 0, suffix: '%', label: 'Consulenza su misura' },
+  { to: 45, decimals: 0, suffix: '+', label: 'Recensioni a Ferrara' },
+  { to: 100, decimals: 0, suffix: '%', label: 'Su appuntamento' },
 ];
 
 export default function About() {
@@ -86,28 +81,23 @@ export default function About() {
       >
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
-            <p className="font-mono text-xs tracking-[0.14em] text-[#9E7240] uppercase">
-              01 / Il Salone
-            </p>
-            <h2 className="mt-5 font-heading text-3xl leading-[1.12] font-semibold tracking-[-0.03em] text-[#121211] sm:text-4xl lg:text-5xl">
-              Cura del dettaglio, puntualità e ascolto.
+            <h2 className="font-heading text-3xl leading-[1.12] font-semibold tracking-[-0.03em] text-[#121211] sm:text-4xl lg:text-5xl">
+              Un salone da uomo ordinato, puntuale e diretto.
             </h2>
           </div>
-          <div className="lg:col-span-6 lg:pt-9">
+          <div className="lg:col-span-6 lg:pt-2">
             <p className="text-base leading-relaxed text-[#57534E]">
-              In <strong className="font-medium text-[#121211]">{SALON_INFO.fullName}</strong>{' '}
-              ogni servizio nasce dall’ascolto delle tue esigenze e dal rispetto della
-              fisionomia del viso e della struttura naturale del capello.
+              Da <strong className="font-medium text-[#121211]">{SALON_INFO.fullName}</strong>{' '}
+              si parte sempre ascoltando come porti i capelli di solito, senza fretta e
+              senza tagli fatti in serie.
             </p>
             <p className="mt-4 text-base leading-relaxed text-[#57534E]">
-              Offriamo un ambiente pulito, ordinato e accogliente in {SALON_INFO.streetShort}{' '}
-              a Ferrara, dove igiene rigorosa, tecnica artigianale e rispetto degli orari
-              sono al centro di ogni appuntamento.
+              Siamo in {SALON_INFO.streetShort} a Ferrara: lavoriamo a forbice e macchinetta
+              con attenzione all’igiene, alla pulizia delle sfumature e agli orari fissati.
             </p>
           </div>
         </div>
 
-        {/* Numbers separated by hairlines */}
         <div className="mt-16 grid grid-cols-1 divide-y divide-[#E2DDD5] border-y border-[#E2DDD5] md:grid-cols-3 md:divide-x md:divide-y-0">
           {STATS.map((stat) => (
             <div key={stat.label} className="px-0 py-8 md:px-10 md:py-10 md:first:pl-0">
@@ -121,25 +111,19 @@ export default function About() {
           ))}
         </div>
 
-        {/* Strengths separated by hairlines */}
         <div className="grid grid-cols-1 divide-y divide-[#E2DDD5] border-b border-[#E2DDD5] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-          {HIGHLIGHTS.map(({ icon: Icon, title, description }) => (
-            <motion.article
+          {HIGHLIGHTS.map(({ title, description }) => (
+            <article
               key={title}
-              whileHover={{ y: -3 }}
-              transition={{ duration: 0.6, ease: EASE }}
-              className="group px-0 py-8 sm:px-6 sm:py-10 lg:first:pl-0 lg:last:pr-0"
+              className="px-0 py-8 sm:px-6 sm:py-10 lg:first:pl-0 lg:last:pr-0"
             >
-              <Icon
-                className="h-6 w-6 text-[#9E7240] transition-transform duration-700 group-hover:scale-110"
-                strokeWidth={1.25}
-                aria-hidden="true"
-              />
-              <h3 className="mt-5 font-heading text-lg font-semibold tracking-[-0.03em] text-[#121211]">
+              <h3 className="font-heading text-lg font-semibold tracking-[-0.03em] text-[#121211]">
                 {title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#57534E]">{description}</p>
-            </motion.article>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#57534E]">
+                {description}
+              </p>
+            </article>
           ))}
         </div>
       </motion.div>

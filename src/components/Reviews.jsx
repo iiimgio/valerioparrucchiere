@@ -54,11 +54,8 @@ export default function Reviews() {
       >
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs tracking-[0.14em] text-[#9E7240] uppercase">
-              06 / Recensioni Google
-            </p>
-            <h2 className="mt-5 font-heading text-3xl leading-[1.12] font-semibold tracking-[-0.03em] text-[#121211] sm:text-4xl lg:text-5xl">
-              Cosa dicono i nostri clienti.
+            <h2 className="font-heading text-3xl leading-[1.12] font-semibold tracking-[-0.03em] text-[#121211] sm:text-4xl lg:text-5xl">
+              Le recensioni su Google.
             </h2>
           </div>
 
