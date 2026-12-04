@@ -4,15 +4,17 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        heading: ['"Outfit"', 'system-ui', '-apple-system', 'sans-serif'],
+        heading: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
         sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
-        graphite: '#111315',
-        slateMuted: '#5A606B',
-        pearl: '#F5F6F8',
-        bronze: '#9A6B3B',
-        line: '#E4E7EC',
+        lime: '#FAF9F6',
+        stone: '#F2EFE9',
+        ink: '#121211',
+        taupe: '#57534E',
+        bronze: '#9E7240',
+        hairline: '#E2DDD5',
       },
     },
   },

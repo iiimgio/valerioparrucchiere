@@ -1,37 +1,13 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Clock, Droplets, Flame, Plus, Scissors, Smile } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { SERVICE_CATEGORIES, SERVICES } from '../data/salonData';
 import BarberHeritageBar from './BarberHeritageBar';
 
-const EASE = [0.22, 1, 0.36, 1];
-
-const CRAFT_TAGS = {
-  'Taglio & Styling': {
-    label: 'Forbice & Pettine',
-    icon: Scissors,
-    isScissors: true,
-  },
-  'Barba & Rasatura': {
-    label: 'Rasoio & Panno Caldo',
-    icon: Flame,
-    isScissors: false,
-  },
-  Trattamenti: {
-    label: 'Cura Cute',
-    icon: Droplets,
-    isScissors: false,
-  },
-  Bambino: {
-    label: 'Taglio Bimbo',
-    icon: Smile,
-    isScissors: false,
-  },
-};
+const EASE = [0.16, 1, 0.3, 1];
 
 export default function ServicesMenu({ selectedServices, onToggleService }) {
   const [activeCategory, setActiveCategory] = useState('Tutti');
-  const [hoveredId, setHoveredId] = useState(null);
 
   const filteredServices =
     activeCategory === 'Tutti'
@@ -41,41 +17,40 @@ export default function ServicesMenu({ selectedServices, onToggleService }) {
   const selectedIds = new Set(selectedServices.map((s) => s.id));
 
   return (
-    <section id="servizi" className="bg-white py-16 md:py-24">
+    <section id="servizi" className="bg-[#FAF9F6] py-24 lg:py-32">
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.55, ease: EASE }}
-        className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10"
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.75, ease: EASE }}
+        className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12"
       >
-        {/* Header with Barber Heritage Bar */}
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div className="max-w-xl">
-            <div className="flex items-center gap-3">
-              <p className="text-xs font-semibold tracking-[0.16em] text-[#9A6B3B] uppercase">
-                Listino Servizi
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-4">
+              <p className="font-mono text-xs tracking-[0.14em] text-[#9E7240] uppercase">
+                03 / Listino Servizi
               </p>
-              <BarberHeritageBar className="w-16" />
+              <BarberHeritageBar className="w-14" />
             </div>
-            <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#111315] sm:text-4xl">
+            <h2 className="mt-5 font-heading text-3xl leading-[1.12] font-semibold tracking-[-0.03em] text-[#121211] sm:text-4xl lg:text-5xl">
               Componi il tuo trattamento su misura.
             </h2>
-            <p className="mt-2.5 text-sm text-[#5A606B]">
-              Seleziona uno o più servizi per calcolare subito durata stimata e totale
-              indicativo prima di chiamare.
+            <p className="mt-4 text-sm leading-relaxed text-[#57534E] sm:text-base">
+              Seleziona uno o più servizi per calcolare durata stimata e totale indicativo
+              prima di chiamare.
             </p>
           </div>
-          <p className="text-xs text-[#5A606B] sm:text-sm">
-            Prezzi indicativi personalizzabili in salone.
+          <p className="font-mono text-[11px] tracking-[0.14em] text-[#57534E] uppercase">
+            Prezzi indicativi personalizzabili in salone
           </p>
         </div>
 
-        {/* Animated Category Tabs with layoutId */}
+        {/* Underlined boutique category tabs */}
         <div
           role="tablist"
           aria-label="Filtra servizi per categoria"
-          className="mt-8 flex flex-wrap gap-2"
+          className="mt-12 flex flex-wrap gap-x-8 gap-y-1 border-b border-[#E2DDD5]"
         >
           {SERVICE_CATEGORIES.map((category) => {
             const isActive = activeCategory === category;
@@ -86,110 +61,68 @@ export default function ServicesMenu({ selectedServices, onToggleService }) {
                 type="button"
                 aria-selected={isActive}
                 onClick={() => setActiveCategory(category)}
-                className={`relative inline-flex min-h-[44px] items-center justify-center rounded-full px-5 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A6B3B] ${
-                  isActive
-                    ? 'text-white'
-                    : 'border border-[#E4E7EC] bg-[#F5F6F8] text-[#111315] hover:border-[#111315]'
+                className={`relative min-h-[48px] py-3 text-sm font-medium transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E7240] ${
+                  isActive ? 'text-[#121211]' : 'text-[#57534E] hover:text-[#121211]'
                 }`}
               >
+                {category}
                 {isActive && (
                   <motion.span
                     layoutId="activeServiceTab"
-                    transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-[#111315]"
+                    transition={{ duration: 0.5, ease: EASE }}
+                    className="absolute right-0 -bottom-px left-0 h-[2px] bg-[#9E7240]"
                   />
                 )}
-                <span className="relative z-10">{category}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Multi-Select Service Cards with Technical Craft Tags */}
-        <motion.div layout className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+        {/* Atelier price list: ruled rows */}
+        <motion.div layout className="mt-4 grid grid-cols-1 gap-x-16 md:grid-cols-2">
           <AnimatePresence mode="popLayout">
             {filteredServices.map((service) => {
               const isSelected = selectedIds.has(service.id);
-              const isHovered = hoveredId === service.id;
-              const craft = CRAFT_TAGS[service.category] ?? CRAFT_TAGS['Taglio & Styling'];
-              const CraftIcon = craft.icon;
-
               return (
                 <motion.button
                   key={service.id}
                   layout
-                  initial={{ opacity: 0, scale: 0.98 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.99 }}
-                  onHoverStart={() => setHoveredId(service.id)}
-                  onHoverEnd={() => setHoveredId(null)}
-                  transition={{ duration: 0.2, ease: EASE }}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.6, ease: EASE }}
                   type="button"
                   onClick={() => onToggleService(service)}
                   aria-pressed={isSelected}
-                  className={`group flex w-full flex-col justify-between rounded-xl border p-6 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A6B3B] ${
+                  className={`group flex w-full items-start justify-between gap-6 border-b border-l-2 border-b-[#E2DDD5] py-6 pl-4 text-left transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#9E7240] ${
                     isSelected
-                      ? 'border-[#9A6B3B] bg-[#FAF8F5] ring-1 ring-[#9A6B3B]/35'
-                      : 'border-[#E4E7EC] bg-white hover:border-[#9A6B3B]'
+                      ? 'border-l-[#9E7240] bg-[#F2EFE9]/70'
+                      : 'border-l-transparent hover:bg-[#F2EFE9]/40'
                   }`}
                 >
-                  <div className="flex w-full items-start justify-between gap-4">
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-md border border-[#E4E7EC] bg-[#F5F6F8] px-2 py-0.5 text-[11px] font-medium text-[#5A606B]">
-                          <motion.span
-                            animate={
-                              isHovered && craft.isScissors
-                                ? { rotate: [0, -20, 8, -12, 0] }
-                                : isHovered
-                                  ? { scale: 1.15 }
-                                  : { rotate: 0, scale: 1 }
-                            }
-                            transition={{ duration: 0.35 }}
-                            className="inline-flex text-[#9A6B3B]"
-                          >
-                            <CraftIcon className="h-3 w-3" aria-hidden="true" />
-                          </motion.span>
-                          {craft.label}
-                        </span>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#F5F6F8] px-2.5 py-0.5 text-xs font-medium text-[#9A6B3B]">
-                          <Clock className="h-3 w-3" aria-hidden="true" />
-                          {service.duration}
-                        </span>
-                      </div>
-
-                      <h3 className="mt-2.5 font-heading text-lg font-semibold text-[#111315]">
-                        {service.name}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#5A606B]">
-                        {service.description}
-                      </p>
-                    </div>
-
-                    <span className="shrink-0 font-heading text-xl font-bold text-[#9A6B3B] whitespace-nowrap">
-                      {service.price}
-                    </span>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="flex items-center gap-2 font-heading text-lg font-semibold tracking-[-0.03em] text-[#121211]">
+                      {service.name}
+                      {isSelected && (
+                        <Check
+                          className="h-4 w-4 text-[#9E7240]"
+                          strokeWidth={2}
+                          aria-label="Selezionato"
+                        />
+                      )}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
+                      {service.description}
+                    </p>
                   </div>
 
-                  {/* Selection Footer Row */}
-                  <div className="mt-4 flex w-full items-center justify-between border-t border-[#E4E7EC] pt-3.5 text-xs">
-                    {isSelected ? (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#9A6B3B] px-3 py-1 font-semibold text-white">
-                        <Check className="h-3.5 w-3.5 stroke-[2.75]" aria-hidden="true" />
-                        Aggiunto
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1.5 font-medium text-[#5A606B] transition-colors group-hover:text-[#111315]">
-                        <Plus className="h-3.5 w-3.5 text-[#9A6B3B]" aria-hidden="true" />
-                        Aggiungi al riepilogo
-                      </span>
-                    )}
-
-                    <span className="text-[11px] font-medium text-[#5A606B]">
-                      {isSelected ? 'Tocca per rimuovere' : service.category}
-                    </span>
+                  <div className="shrink-0 pr-2 text-right">
+                    <p className="font-mono text-xs tracking-[0.14em] text-[#57534E] uppercase">
+                      {service.duration}
+                    </p>
+                    <p className="mt-2 font-mono text-lg font-medium text-[#121211]">
+                      {service.price}
+                    </p>
                   </div>
                 </motion.button>
               );

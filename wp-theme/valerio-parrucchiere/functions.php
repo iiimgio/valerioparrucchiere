@@ -23,10 +23,10 @@ function valerio_enqueue_assets() {
 	$theme_dir = get_template_directory();
 	$theme_uri = get_template_directory_uri();
 
-	// Google Fonts: Outfit (600, 700) & Inter (400, 500, 600)
+	// Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono
 	wp_enqueue_style(
 		'valerio-google-fonts',
-		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap',
+		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap',
 		array(),
 		null
 	);
@@ -115,7 +115,7 @@ add_filter( 'script_loader_tag', 'valerio_script_type_module', 10, 3 );
 function valerio_head_seo_and_schema() {
 	?>
 	<meta name="description" content="Valerio Parrucchiere Maschile in Corso della Giovecca 185/B a Ferrara: taglio sartoriale uomo, modellatura barba, rasatura tradizionale e taglio bimbo. Valutazione 4,7/5 su Google. Prenota al 0532 247321." />
-	<meta name="theme-color" content="#111315" />
+	<meta name="theme-color" content="#121211" />
 	<meta name="geo.region" content="IT-FE" />
 	<meta name="geo.placename" content="Ferrara" />
 	<meta property="og:type" content="website" />
@@ -123,7 +123,7 @@ function valerio_head_seo_and_schema() {
 	<meta property="og:site_name" content="Valerio Parrucchiere Maschile" />
 	<meta property="og:title" content="Valerio Parrucchiere Maschile | Taglio Uomo e Cura della Barba a Ferrara" />
 	<meta property="og:description" content="Precisione artigianale, taglio sartoriale e cura della barba nel cuore di Ferrara. Corso della Giovecca 185/B — Tel. 0532 247321." />
-	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111315'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='32' fill='%239A6B3B'%3EV%3C/text%3E%3C/svg%3E" />
+	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121211'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='32' fill='%239E7240'%3EV%3C/text%3E%3C/svg%3E" />
 	<script type="application/ld+json">
 	{
 		"@context": "https://schema.org",

@@ -4,6 +4,8 @@ import { Menu, Phone, X } from 'lucide-react';
 import { SALON_INFO } from '../data/salonData';
 import BrandMonogram from './BrandMonogram';
 
+const EASE = [0.16, 1, 0.3, 1];
+
 const NAV_LINKS = [
   { id: 'il-salone', label: 'Il Salone', href: '#il-salone' },
   { id: 'il-metodo', label: 'Il Metodo', href: '#il-metodo' },
@@ -18,7 +20,6 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
 
-  // Scroll-Spy: highlight the section currently in view
   useEffect(() => {
     const sectionIds = NAV_LINKS.map((link) => link.id);
 
@@ -28,13 +29,10 @@ export default function Navbar() {
         setActiveSection('');
         return;
       }
-
       let current = '';
       for (const id of sectionIds) {
         const el = document.getElementById(id);
-        if (el && el.offsetTop <= scrollPosition) {
-          current = id;
-        }
+        if (el && el.offsetTop <= scrollPosition) current = id;
       }
       setActiveSection(current);
     };
@@ -44,7 +42,6 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Lock body scroll while mobile drawer is open, and auto-close on desktop resize
   useEffect(() => {
     if (!isOpen) return;
 
@@ -54,11 +51,8 @@ export default function Navbar() {
     const onKeyDown = (event) => {
       if (event.key === 'Escape') setIsOpen(false);
     };
-
     const onResize = () => {
-      if (window.innerWidth >= 1024) {
-        setIsOpen(false);
-      }
+      if (window.innerWidth >= 1024) setIsOpen(false);
     };
 
     window.addEventListener('keydown', onKeyDown);
@@ -74,45 +68,36 @@ export default function Navbar() {
   const handleMobileNavClick = (event, targetId) => {
     event.preventDefault();
     setIsOpen(false);
-
-    // Wait a tick so body overflow is restored before smooth scrolling
     requestAnimationFrame(() => {
       const el = document.getElementById(targetId);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
     });
   };
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[#E4E7EC] bg-[#FFFFFF]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-          {/* Brand with Custom VP Monogram */}
+      <header className="sticky top-0 z-40 border-b border-[#E2DDD5] bg-[#FAF9F6]/90 backdrop-blur-md">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
           <a
             href="#top"
             onClick={() => setIsOpen(false)}
-            className="group flex min-w-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9A6B3B]"
+            className="group flex min-w-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9E7240]"
             aria-label={`${SALON_INFO.fullName} — Torna in cima`}
           >
-            <BrandMonogram
-              variant="light"
-              className="h-10 w-10 transition-transform duration-300 group-hover:scale-105"
-            />
+            <BrandMonogram variant="light" className="h-9 w-9" />
             <div className="flex min-w-0 flex-col leading-none">
-              <span className="font-heading text-lg font-bold tracking-[0.06em] text-[#111315] sm:text-xl">
+              <span className="font-heading text-lg font-bold tracking-[0.08em] text-[#121211]">
                 {SALON_INFO.brandTitle}
               </span>
-              <span className="mt-1 truncate text-[10px] font-medium tracking-[0.12em] text-[#5A606B] uppercase">
+              <span className="mt-1.5 truncate font-mono text-[9px] tracking-[0.14em] text-[#57534E] uppercase">
                 {SALON_INFO.brandSubtitle}
               </span>
             </div>
           </a>
 
-          {/* Desktop Nav (lg+) with Animated Scroll-Spy */}
           <nav
             aria-label="Navigazione principale"
-            className="hidden items-center gap-5 lg:flex xl:gap-7"
+            className="hidden items-center gap-6 lg:flex xl:gap-8"
           >
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
@@ -121,18 +106,16 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9A6B3B] ${
-                    isActive
-                      ? 'text-[#111315]'
-                      : 'text-[#5A606B] hover:text-[#111315]'
+                  className={`relative py-2 text-[13px] font-medium tracking-[0.12em] uppercase transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9E7240] ${
+                    isActive ? 'text-[#121211]' : 'text-[#57534E] hover:text-[#121211]'
                   }`}
                 >
                   <span>{link.label}</span>
                   {isActive && (
                     <motion.span
                       layoutId="activeNavLink"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                      className="absolute right-0 bottom-0 left-0 h-[2px] rounded-full bg-[#9A6B3B]"
+                      transition={{ duration: 0.5, ease: EASE }}
+                      className="absolute right-0 bottom-0 left-0 h-px bg-[#9E7240]"
                     />
                   )}
                 </a>
@@ -140,19 +123,15 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Right Actions: Desktop CTA (lg+) & Mobile/Tablet Hamburger (<lg) */}
           <div className="flex shrink-0 items-center gap-2.5">
             <motion.a
               href={SALON_INFO.phoneHref}
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.98 }}
-              transition={{ duration: 0.18 }}
-              className="group hidden min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#111315] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#9A6B3B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A6B3B] lg:inline-flex"
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.99 }}
+              transition={{ duration: 0.4, ease: EASE }}
+              className="group hidden min-h-[44px] items-center justify-center gap-2 rounded-sm bg-[#121211] px-5 py-2.5 text-[13px] font-medium tracking-[0.1em] text-[#FAF9F6] uppercase transition-colors duration-500 hover:bg-[#9E7240] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E7240] lg:inline-flex"
             >
-              <Phone
-                className="h-4 w-4 transition-transform duration-200 group-hover:-rotate-12"
-                aria-hidden="true"
-              />
+              <Phone className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
               <span>Chiama: {SALON_INFO.phoneShort}</span>
             </motion.a>
 
@@ -162,19 +141,19 @@ export default function Navbar() {
               aria-label={isOpen ? 'Chiudi menu' : 'Apri menu'}
               aria-expanded={isOpen}
               aria-controls="mobile-menu-panel"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] text-[#111315] transition-colors hover:border-[#111315] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A6B3B] lg:hidden"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-[#E2DDD5] bg-[#FAF9F6] text-[#121211] transition-colors hover:border-[#121211] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E7240] lg:hidden"
             >
               {isOpen ? (
-                <X className="h-5 w-5" aria-hidden="true" />
+                <X className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
               ) : (
-                <Menu className="h-5 w-5" aria-hidden="true" />
+                <Menu className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
               )}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile / Tablet Drawer — Rendered OUTSIDE <header> to avoid backdrop-filter fixed trap */}
+      {/* Mobile drawer rendered OUTSIDE <header> (backdrop-filter containing-block fix) */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -182,14 +161,14 @@ export default function Navbar() {
             role="dialog"
             aria-modal="true"
             aria-label="Menu di navigazione"
-            initial={{ opacity: 0, y: -8 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-0 top-20 bottom-0 z-50 flex flex-col justify-between overflow-y-auto border-t border-[#E4E7EC] bg-[#FFFFFF] px-4 py-6 sm:px-6 lg:hidden"
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.5, ease: EASE }}
+            className="fixed inset-x-0 top-20 bottom-0 z-50 flex flex-col justify-between overflow-y-auto border-t border-[#E2DDD5] bg-[#FAF9F6] px-5 py-6 sm:px-8 lg:hidden"
           >
-            <nav aria-label="Menu mobile" className="flex flex-col divide-y divide-[#E4E7EC]">
-              {NAV_LINKS.map((link) => {
+            <nav aria-label="Menu mobile" className="flex flex-col divide-y divide-[#E2DDD5]">
+              {NAV_LINKS.map((link, index) => {
                 const isActive = activeSection === link.id;
                 return (
                   <a
@@ -197,34 +176,29 @@ export default function Navbar() {
                     href={link.href}
                     aria-current={isActive ? 'page' : undefined}
                     onClick={(event) => handleMobileNavClick(event, link.id)}
-                    className={`flex min-h-[52px] items-center justify-between font-heading text-lg font-semibold transition-colors ${
-                      isActive
-                        ? 'text-[#9A6B3B]'
-                        : 'text-[#111315] hover:text-[#9A6B3B]'
+                    className={`flex min-h-[52px] items-center justify-between font-heading text-xl font-semibold tracking-[-0.03em] transition-colors ${
+                      isActive ? 'text-[#9E7240]' : 'text-[#121211] hover:text-[#9E7240]'
                     }`}
                   >
                     <span>{link.label}</span>
-                    {isActive && (
-                      <span
-                        className="h-2 w-2 rounded-full bg-[#9A6B3B]"
-                        aria-hidden="true"
-                      />
-                    )}
+                    <span className="font-mono text-xs tracking-[0.14em] text-[#57534E]">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
                   </a>
                 );
               })}
             </nav>
 
-            <div className="mt-6 space-y-3 border-t border-[#E4E7EC] pt-5">
+            <div className="mt-6 space-y-3 border-t border-[#E2DDD5] pt-5">
               <a
                 href={SALON_INFO.phoneHref}
                 onClick={() => setIsOpen(false)}
-                className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-[#111315] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#9A6B3B]"
+                className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-sm bg-[#121211] px-5 text-[13px] font-medium tracking-[0.1em] text-[#FAF9F6] uppercase transition-colors hover:bg-[#9E7240]"
               >
-                <Phone className="h-4 w-4" aria-hidden="true" />
+                <Phone className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 Chiama Ora: {SALON_INFO.phoneDisplay}
               </a>
-              <p className="text-center text-xs text-[#5A606B]">
+              <p className="text-center font-mono text-[11px] tracking-[0.14em] text-[#57534E] uppercase">
                 Corso della Giovecca, 185/B • Ferrara
               </p>
             </div>

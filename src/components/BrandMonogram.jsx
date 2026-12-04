@@ -15,8 +15,8 @@ export default function BrandMonogram({ variant = 'light', className = 'h-10 w-1
         width="41"
         height="41"
         rx="9"
-        fill={isDark ? '#111315' : '#FFFFFF'}
-        stroke="#9A6B3B"
+        fill={isDark ? '#121211' : '#FAF9F6'}
+        stroke="#9E7240"
         strokeWidth="1.5"
       />
       <rect
@@ -25,7 +25,7 @@ export default function BrandMonogram({ variant = 'light', className = 'h-10 w-1
         width="34"
         height="34"
         rx="6"
-        stroke="#9A6B3B"
+        stroke="#9E7240"
         strokeOpacity="0.28"
         strokeWidth="1"
       />
@@ -33,8 +33,8 @@ export default function BrandMonogram({ variant = 'light', className = 'h-10 w-1
         x="22"
         y="27"
         textAnchor="middle"
-        fill={isDark ? '#FFFFFF' : '#111315'}
-        fontFamily="Outfit, system-ui, sans-serif"
+        fill={isDark ? '#FAF9F6' : '#121211'}
+        fontFamily="Plus Jakarta Sans, system-ui, sans-serif"
         fontWeight="700"
         fontSize="16"
         letterSpacing="0.06em"

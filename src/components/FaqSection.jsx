@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
+import { Plus } from 'lucide-react';
 
-const EASE = [0.22, 1, 0.36, 1];
+const EASE = [0.16, 1, 0.3, 1];
 
 const FAQ_ITEMS = [
   {
@@ -40,68 +40,54 @@ const FAQ_ITEMS = [
 export default function FaqSection() {
   const [openId, setOpenId] = useState(FAQ_ITEMS[0].id);
 
-  const toggleItem = (id) => {
-    setOpenId((prev) => (prev === id ? null : id));
-  };
+  const toggleItem = (id) => setOpenId((prev) => (prev === id ? null : id));
 
   return (
-    <section
-      id="faq"
-      className="border-y border-[#E4E7EC] bg-[#F5F6F8] py-16 md:py-24"
-    >
+    <section id="faq" className="bg-[#FAF9F6] py-24 lg:py-32">
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.55, ease: EASE }}
-        className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10"
+        transition={{ duration: 0.75, ease: EASE }}
+        className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12"
       >
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Header */}
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <p className="text-xs font-semibold tracking-[0.16em] text-[#9A6B3B] uppercase">
-              Domande Frequenti
+            <p className="font-mono text-xs tracking-[0.14em] text-[#9E7240] uppercase">
+              07 / Domande Frequenti
             </p>
-            <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#111315] sm:text-4xl">
+            <h2 className="mt-5 font-heading text-3xl leading-[1.12] font-semibold tracking-[-0.03em] text-[#121211] sm:text-4xl">
               Informazioni utili prima della visita.
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#5A606B] sm:text-base">
-              Tutto quello che serve sapere su appuntamenti, pagamenti, accessibilità e
-              durata dei servizi in Corso della Giovecca.
+            <p className="mt-4 text-sm leading-relaxed text-[#57534E] sm:text-base">
+              Appuntamenti, pagamenti, accessibilità e durata dei servizi in Corso della
+              Giovecca.
             </p>
           </div>
 
-          {/* Right Animated Accordion */}
-          <div className="space-y-3 lg:col-span-8">
+          <div className="divide-y divide-[#E2DDD5] border-y border-[#E2DDD5] lg:col-span-8">
             {FAQ_ITEMS.map((item) => {
               const isOpen = openId === item.id;
               return (
-                <div
-                  key={item.id}
-                  className={`overflow-hidden rounded-xl border bg-white transition-colors ${
-                    isOpen ? 'border-[#9A6B3B]' : 'border-[#E4E7EC]'
-                  }`}
-                >
+                <div key={item.id}>
                   <button
                     type="button"
                     onClick={() => toggleItem(item.id)}
                     aria-expanded={isOpen}
                     aria-controls={`${item.id}-panel`}
-                    className="flex min-h-[58px] w-full items-center justify-between gap-4 px-5 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#9A6B3B] sm:px-6"
+                    className="flex min-h-[64px] w-full items-center justify-between gap-6 py-5 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#9E7240]"
                   >
-                    <span className="font-heading text-base font-semibold text-[#111315] sm:text-lg">
+                    <span className="font-heading text-base font-semibold tracking-[-0.03em] text-[#121211] sm:text-lg">
                       {item.question}
                     </span>
                     <motion.span
-                      animate={{ rotate: isOpen ? 180 : 0 }}
-                      transition={{ duration: 0.22, ease: EASE }}
-                      className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors ${
-                        isOpen
-                          ? 'bg-[#9A6B3B] text-white'
-                          : 'bg-[#F5F6F8] text-[#111315]'
+                      animate={{ rotate: isOpen ? 45 : 0 }}
+                      transition={{ duration: 0.5, ease: EASE }}
+                      className={`inline-flex shrink-0 ${
+                        isOpen ? 'text-[#9E7240]' : 'text-[#121211]'
                       }`}
                     >
-                      <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                      <Plus className="h-5 w-5" strokeWidth={1.25} aria-hidden="true" />
                     </motion.span>
                   </button>
 
@@ -112,12 +98,12 @@ export default function FaqSection() {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25, ease: EASE }}
+                        transition={{ duration: 0.6, ease: EASE }}
                         className="overflow-hidden"
                       >
-                        <div className="border-t border-[#E4E7EC] px-5 py-4 text-sm leading-relaxed text-[#5A606B] sm:px-6">
+                        <p className="max-w-2xl pb-6 text-sm leading-relaxed text-[#57534E] sm:text-base">
                           {item.answer}
-                        </div>
+                        </p>
                       </motion.div>
                     )}
                   </AnimatePresence>

@@ -37,7 +37,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div
-        className={`min-h-screen bg-white text-[#111315] ${
+        className={`min-h-screen bg-[#FAF9F6] text-[#121211] ${
           selectedServices.length > 0 ? 'pb-28 sm:pb-24' : ''
         }`}
       >
@@ -47,7 +47,7 @@ export default function App() {
           <Hero />
           <DividerStrip />
           <About />
-          <EditorialDivider bgClass="bg-white" />
+          <EditorialDivider bgClass="bg-[#FAF9F6]" />
           <MethodSection />
           <StyleAdvisor
             selectedServices={selectedServices}
@@ -58,10 +58,10 @@ export default function App() {
             onToggleService={handleToggleService}
           />
           <Lookbook />
-          <EditorialDivider bgClass="bg-white" />
+          <EditorialDivider bgClass="bg-[#FAF9F6]" />
           <ProductsSection />
           <Reviews />
-          <EditorialDivider bgClass="bg-[#F5F6F8]" />
+          <EditorialDivider bgClass="bg-[#F2EFE9]" />
           <FaqSection />
           <BookingSection
             selectedServices={selectedServices}
