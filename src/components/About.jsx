@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { animate, motion, useInView } from 'framer-motion';
-import { SALON_INFO } from '../data/salonData';
-import { ScissorsWatermark } from './GroomingWatermarks';
+import { SALON_IMAGES, SALON_INFO } from '../data/salonData';
+import { assetUrl } from '../utils/assetUrl';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -66,12 +66,18 @@ const STATS = [
 ];
 
 export default function About() {
+  const handleImageError = (event) => {
+    const img = event.currentTarget;
+    if (img.dataset.fallbackApplied) return;
+    img.dataset.fallbackApplied = 'true';
+    img.src = SALON_IMAGES.interior.fallback;
+  };
+
   return (
     <section
       id="il-salone"
-      className="relative overflow-hidden border-y border-[#E2DDD5] bg-[#F2EFE9] py-24 lg:py-32"
+      className="border-b border-[#E2DDD5] bg-[#F2EFE9] py-16 lg:py-24"
     >
-      <ScissorsWatermark className="absolute -right-10 -bottom-10 h-72 w-72 sm:h-80 sm:w-80" />
       <motion.div
         initial={{ opacity: 0, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -79,14 +85,12 @@ export default function About() {
         transition={{ duration: 0.75, ease: EASE }}
         className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-12"
       >
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
             <h2 className="font-heading text-3xl leading-[1.12] font-semibold tracking-[-0.03em] text-[#121211] sm:text-4xl lg:text-5xl">
               Un salone da uomo ordinato, puntuale e diretto.
             </h2>
-          </div>
-          <div className="lg:col-span-6 lg:pt-2">
-            <p className="text-base leading-relaxed text-[#57534E]">
+            <p className="mt-6 text-base leading-relaxed text-[#57534E]">
               Da <strong className="font-medium text-[#121211]">{SALON_INFO.fullName}</strong>{' '}
               si parte sempre ascoltando come porti i capelli di solito, senza fretta e
               senza tagli fatti in serie.
@@ -94,6 +98,21 @@ export default function About() {
             <p className="mt-4 text-base leading-relaxed text-[#57534E]">
               Siamo in {SALON_INFO.streetShort} a Ferrara: lavoriamo a forbice e macchinetta
               con attenzione all’igiene, alla pulizia delle sfumature e agli orari fissati.
+            </p>
+          </div>
+          <div className="lg:col-span-6">
+            <div className="aspect-[16/10] w-full overflow-hidden rounded-sm border border-[#E2DDD5] bg-[#FAF9F6]">
+              <img
+                src={assetUrl(SALON_IMAGES.interior.local)}
+                onError={handleImageError}
+                alt={SALON_IMAGES.interior.alt}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover object-center"
+              />
+            </div>
+            <p className="mt-3 font-mono text-[11px] tracking-[0.14em] text-[#57534E] uppercase">
+              Corso della Giovecca 185/B — Ferrara
             </p>
           </div>
         </div>

@@ -3,9 +3,7 @@ import { MotionConfig } from 'framer-motion';
 import ScrollProgress from './components/ScrollProgress';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import DividerStrip from './components/DividerStrip';
 import About from './components/About';
-import EditorialDivider from './components/EditorialDivider';
 import MethodSection from './components/MethodSection';
 import StyleAdvisor from './components/StyleAdvisor';
 import ServicesMenu from './components/ServicesMenu';
@@ -45,9 +43,7 @@ export default function App() {
         <Navbar />
         <main>
           <Hero />
-          <DividerStrip />
           <About />
-          <EditorialDivider bgClass="bg-[#FAF9F6]" />
           <MethodSection />
           <StyleAdvisor
             selectedServices={selectedServices}
@@ -58,10 +54,8 @@ export default function App() {
             onToggleService={handleToggleService}
           />
           <Lookbook />
-          <EditorialDivider bgClass="bg-[#FAF9F6]" />
           <ProductsSection />
           <Reviews />
-          <EditorialDivider bgClass="bg-[#F2EFE9]" />
           <FaqSection />
           <BookingSection
             selectedServices={selectedServices}

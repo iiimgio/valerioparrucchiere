@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check } from 'lucide-react';
 import { SERVICE_CATEGORIES, SERVICES } from '../data/salonData';
-import BarberHeritageBar from './BarberHeritageBar';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -17,7 +16,7 @@ export default function ServicesMenu({ selectedServices, onToggleService }) {
   const selectedIds = new Set(selectedServices.map((s) => s.id));
 
   return (
-    <section id="servizi" className="bg-[#FAF9F6] py-24 lg:py-32">
+    <section id="servizi" className="bg-[#FAF9F6] py-16 lg:py-24">
       <motion.div
         initial={{ opacity: 0, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -27,7 +26,6 @@ export default function ServicesMenu({ selectedServices, onToggleService }) {
       >
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <BarberHeritageBar className="mb-4 w-14" />
             <h2 className="font-heading text-3xl leading-[1.12] font-semibold tracking-[-0.03em] text-[#121211] sm:text-4xl lg:text-5xl">
               Servizi e prezzi indicativi.
             </h2>

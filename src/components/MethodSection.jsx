@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { CombBrushWatermark } from './GroomingWatermarks';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -32,11 +31,7 @@ const METHOD_STEPS = [
 
 export default function MethodSection() {
   return (
-    <section
-      id="il-metodo"
-      className="relative overflow-hidden bg-[#FAF9F6] py-24 lg:py-32"
-    >
-      <CombBrushWatermark className="absolute -top-6 right-4 h-64 w-72 sm:right-10 sm:h-72 sm:w-80" />
+    <section id="il-metodo" className="bg-[#FAF9F6] py-16 lg:py-24">
       <motion.div
         initial={{ opacity: 0, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}

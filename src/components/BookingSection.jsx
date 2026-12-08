@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { ExternalLink, Navigation, Phone, X } from 'lucide-react';
 import { OPENING_HOURS, SALON_INFO } from '../data/salonData';
 import { getLiveOpeningStatus } from '../utils/openingHours';
-import BarberHeritageBar from './BarberHeritageBar';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -35,7 +34,7 @@ export default function BookingSection({
   return (
     <section
       id="contatti"
-      className="border-t border-[#E2DDD5] bg-[#F2EFE9] py-24 lg:py-32"
+      className="border-t border-[#E2DDD5] bg-[#F2EFE9] py-16 lg:py-24"
     >
       <motion.div
         initial={{ opacity: 0, y: 14 }}
@@ -56,7 +55,6 @@ export default function BookingSection({
         <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Contacts & booking summary */}
           <div className="lg:col-span-6">
-            <BarberHeritageBar className="mb-5 w-20" />
             <h3 className="font-heading text-xl font-semibold tracking-[-0.03em] text-[#121211]">
               Contatti e Prenotazione
             </h3>

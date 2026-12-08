@@ -43,7 +43,7 @@ export default function FaqSection() {
   const toggleItem = (id) => setOpenId((prev) => (prev === id ? null : id));
 
   return (
-    <section id="faq" className="bg-[#FAF9F6] py-24 lg:py-32">
+    <section id="faq" className="bg-[#FAF9F6] py-16 lg:py-24">
       <motion.div
         initial={{ opacity: 0, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}

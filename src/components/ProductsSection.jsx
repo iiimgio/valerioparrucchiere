@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { RazorWatermark } from './GroomingWatermarks';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -18,11 +17,7 @@ const CARE_COLUMNS = [
 
 export default function ProductsSection() {
   return (
-    <section
-      id="prodotti"
-      className="relative overflow-hidden bg-[#FAF9F6] py-24 lg:py-32"
-    >
-      <RazorWatermark className="absolute -right-8 -bottom-8 h-60 w-72 sm:right-4 sm:h-64 sm:w-80" />
+    <section id="prodotti" className="bg-[#FAF9F6] py-16 lg:py-24">
       <motion.div
         initial={{ opacity: 0, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}

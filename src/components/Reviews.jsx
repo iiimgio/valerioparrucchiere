@@ -43,7 +43,7 @@ export default function Reviews() {
   return (
     <section
       id="recensioni"
-      className="border-y border-[#E2DDD5] bg-[#F2EFE9] py-24 lg:py-32"
+      className="border-y border-[#E2DDD5] bg-[#F2EFE9] py-16 lg:py-24"
     >
       <motion.div
         initial={{ opacity: 0, y: 14 }}
