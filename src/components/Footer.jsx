@@ -89,11 +89,16 @@ export default function Footer({ onOpenLegal }) {
           </div>
         </div>
 
-        {/* Bottom Legal Bar (Art. 35 DPR 633/72 P.IVA + GDPR Privacy/Cookie/Legal/Preferences) */}
+        {/* Bottom Legal Bar */}
         <div className="mt-6 flex flex-col items-start justify-between gap-4 text-xs text-[#9CA3AF] lg:flex-row lg:items-center">
           <p>
-            © {new Date().getFullYear()} {SALON_INFO.fullName} — {SALON_INFO.city} • P.IVA{' '}
-            <span className="font-mono text-[#FAF9F6]/85">{SALON_INFO.vatNumber}</span>
+            © {new Date().getFullYear()} {SALON_INFO.fullName} — {SALON_INFO.city}
+            {SALON_INFO.vatNumber && (
+              <>
+                {' '}• P.IVA{' '}
+                <span className="font-mono text-[#FAF9F6]/85">{SALON_INFO.vatNumber}</span>
+              </>
+            )}
           </p>
 
           <nav aria-label="Documenti legali" className="flex flex-wrap items-center gap-x-5 gap-y-2">

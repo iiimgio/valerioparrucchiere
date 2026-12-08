@@ -9,7 +9,7 @@ const ADVISOR_OPTIONS = [
   {
     id: 'sfumatura-ordinato',
     label: 'Taglio corto e sfumatura',
-    serviceId: 'taglio-sartoriale-uomo',
+    serviceId: 'taglio-uomo',
     advice:
       'Adatto se porti i lati corti e puliti: macchinetta sui fianchi e forbice sopra per una ricrescita ordinata.',
     frequency: 'Ogni 3–4 settimane',
@@ -17,7 +17,7 @@ const ADVISOR_OPTIONS = [
   {
     id: 'taglio-forbice',
     label: 'Taglio classico a forbice',
-    serviceId: 'taglio-sartoriale-uomo',
+    serviceId: 'taglio-uomo',
     advice:
       'Se preferisci lunghezze naturali e morbide, lavorato tutto a forbice seguendo il verso dei capelli.',
     frequency: 'Ogni 4–5 settimane',

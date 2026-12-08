@@ -13,8 +13,7 @@ export const SALON_INFO = {
   googleRating: '4,7 / 5',
   googleRatingCompact: '4,7/5',
   googleReviewsCount: 45,
-  // Dati fiscali e legali da completare con quelli reali prima della pubblicazione definitiva
-  vatNumber: '[INSERISCI P.IVA]',
+  vatNumber: '',
   email: 'info@valerioparrucchiere.it',
   legalUpdatedAt: 'Dicembre 2026',
 };
@@ -82,7 +81,7 @@ export const SERVICE_CATEGORIES = [
 
 export const SERVICES = [
   {
-    id: 'taglio-sartoriale-uomo',
+    id: 'taglio-uomo',
     category: 'Taglio',
     name: 'Taglio Uomo',
     duration: '45 min',

@@ -77,9 +77,9 @@ export default function LegalModals({ activeDoc, onClose }) {
               <>
                 <p>
                   <strong className="text-[#121211]">1. Titolare del trattamento:</strong>{' '}
-                  {SALON_INFO.fullName}, con sede in {SALON_INFO.address} — P.IVA{' '}
-                  {SALON_INFO.vatNumber}. Telefono: {SALON_INFO.phoneDisplay} — Email:{' '}
-                  {SALON_INFO.email}.
+                  {SALON_INFO.fullName}, con sede in {SALON_INFO.address}
+                  {SALON_INFO.vatNumber ? ` — P.IVA ${SALON_INFO.vatNumber}` : ''}. Telefono:{' '}
+                  {SALON_INFO.phoneDisplay} — Email: {SALON_INFO.email}.
                 </p>
                 <p>
                   <strong className="text-[#121211]">2. Tipologia di dati trattati:</strong>{' '}
@@ -185,9 +185,9 @@ export default function LegalModals({ activeDoc, onClose }) {
               <>
                 <p>
                   <strong className="text-[#121211]">Dati identificativi:</strong>{' '}
-                  {SALON_INFO.fullName} — Sede operativa: {SALON_INFO.address} — P.IVA:{' '}
-                  {SALON_INFO.vatNumber} — Tel.: {SALON_INFO.phoneDisplay} — Email:{' '}
-                  {SALON_INFO.email}.
+                  {SALON_INFO.fullName} — Sede operativa: {SALON_INFO.address}
+                  {SALON_INFO.vatNumber ? ` — P.IVA: ${SALON_INFO.vatNumber}` : ''} — Tel.:{' '}
+                  {SALON_INFO.phoneDisplay} — Email: {SALON_INFO.email}.
                 </p>
                 <p>
                   <strong className="text-[#121211]">
