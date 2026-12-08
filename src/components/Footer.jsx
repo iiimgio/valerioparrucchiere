@@ -1,32 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
-import { MapPin, Phone, X } from 'lucide-react';
+import { MapPin, Phone } from 'lucide-react';
 import { SALON_INFO } from '../data/salonData';
+import { openCookiePreferences } from '../utils/cookieConsent';
 import BrandMonogram from './BrandMonogram';
 
-export default function Footer() {
-  const [privacyOpen, setPrivacyOpen] = useState(false);
-  const dialogRef = useRef(null);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    if (privacyOpen) {
-      if (!dialog.open) dialog.showModal();
-    } else if (dialog.open) {
-      dialog.close();
-    }
-  }, [privacyOpen]);
-
-  const handleBackdropClick = (event) => {
-    if (event.target === dialogRef.current) {
-      setPrivacyOpen(false);
-    }
-  };
-
+export default function Footer({ onOpenLegal }) {
   return (
     <footer className="bg-[#121211] text-[#FAF9F6]">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-10">
+      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 md:py-16 lg:px-12">
         <div className="grid grid-cols-1 gap-8 border-b border-white/10 pb-10 md:grid-cols-3">
           {/* Brand with VP Monogram & Address */}
           <div className="md:col-span-2">
@@ -36,7 +16,7 @@ export default function Footer() {
                 <span className="font-heading text-lg font-bold tracking-[0.06em] text-[#FAF9F6]">
                   {SALON_INFO.brandTitle}
                 </span>
-                <span className="mt-1 text-[10px] font-medium tracking-[0.14em] text-[#9CA3AF] uppercase">
+                <span className="mt-1 font-mono text-[10px] font-medium tracking-[0.14em] text-[#9CA3AF] uppercase">
                   {SALON_INFO.brandSubtitle}
                 </span>
               </div>
@@ -109,81 +89,45 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Legal Row */}
-        <div className="mt-6 flex flex-col items-start justify-between gap-3 text-xs text-[#9CA3AF] sm:flex-row sm:items-center">
+        {/* Bottom Legal Bar (Art. 35 DPR 633/72 P.IVA + GDPR Privacy/Cookie/Legal/Preferences) */}
+        <div className="mt-6 flex flex-col items-start justify-between gap-4 text-xs text-[#9CA3AF] lg:flex-row lg:items-center">
           <p>
-            © {new Date().getFullYear()} {SALON_INFO.fullName} — {SALON_INFO.city}. Tutti i
-            diritti riservati.
+            © {new Date().getFullYear()} {SALON_INFO.fullName} — {SALON_INFO.city} • P.IVA{' '}
+            <span className="font-mono text-[#FAF9F6]/85">{SALON_INFO.vatNumber}</span>
           </p>
-          <button
-            type="button"
-            onClick={() => setPrivacyOpen(true)}
-            className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-[#FAF9F6]"
-          >
-            Privacy Policy
-          </button>
-        </div>
-      </div>
 
-      {/* Native Privacy Policy Modal */}
-      <dialog
-        ref={dialogRef}
-        onClose={() => setPrivacyOpen(false)}
-        onClick={handleBackdropClick}
-        aria-labelledby="privacy-modal-title"
-        className="m-auto w-[min(92vw,38rem)] max-h-[85vh] overflow-y-auto rounded-sm border border-[#E2DDD5] bg-[#FAF9F6] p-6 text-[#121211] shadow-2xl sm:p-8"
-      >
-        <div className="flex items-start justify-between gap-4 border-b border-[#E2DDD5] pb-4">
-          <div>
-            <p className="text-xs font-semibold tracking-wider text-[#9E7240] uppercase">
-              Informativa GDPR (Reg. UE 2016/679)
-            </p>
-            <h2
-              id="privacy-modal-title"
-              className="mt-1 font-heading text-2xl font-bold text-[#121211]"
+          <nav aria-label="Documenti legali" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <button
+              type="button"
+              onClick={() => onOpenLegal('privacy')}
+              className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-[#FAF9F6]"
             >
               Privacy Policy
-            </h2>
-          </div>
-          <button
-            type="button"
-            onClick={() => setPrivacyOpen(false)}
-            aria-label="Chiudi informativa privacy"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-sm border border-[#E2DDD5] text-[#121211] transition-colors hover:border-[#121211]"
-          >
-            <X className="h-5 w-5" aria-hidden="true" />
-          </button>
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenLegal('cookie')}
+              className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-[#FAF9F6]"
+            >
+              Cookie Policy
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenLegal('legal')}
+              className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-[#FAF9F6]"
+            >
+              Note Legali
+            </button>
+            <button
+              type="button"
+              onClick={openCookiePreferences}
+              className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-[#FAF9F6]"
+            >
+              Preferenze Cookie
+            </button>
+          </nav>
         </div>
-
-        <div className="mt-5 space-y-3.5 text-sm leading-relaxed text-[#57534E]">
-          <p>
-            <strong className="text-[#121211]">Titolare del trattamento:</strong>{' '}
-            {SALON_INFO.fullName}, con sede in {SALON_INFO.address} — Telefono:{' '}
-            {SALON_INFO.phoneDisplay}.
-          </p>
-          <p>
-            <strong className="text-[#121211]">Natura del sito:</strong> questo sito web è
-            una vetrina informativa statica. Non raccoglie dati personali tramite moduli
-            online, non memorizza database utenti e non utilizza cookie di profilazione o
-            tracciamento di terze parti.
-          </p>
-          <p>
-            <strong className="text-[#121211]">Prenotazioni telefoniche:</strong> i dati
-            eventualmente comunicati telefonicamente per fissare un appuntamento sono
-            utilizzati esclusivamente per la gestione del servizio richiesto in salone.
-          </p>
-        </div>
-
-        <div className="mt-6 flex justify-end border-t border-[#E2DDD5] pt-4">
-          <button
-            type="button"
-            onClick={() => setPrivacyOpen(false)}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-sm bg-[#121211] px-5 text-sm font-medium text-[#FAF9F6] transition-colors hover:bg-[#9E7240]"
-          >
-            Chiudi
-          </button>
-        </div>
-      </dialog>
+      </div>
     </footer>
   );
 }

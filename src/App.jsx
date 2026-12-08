@@ -14,9 +14,12 @@ import FaqSection from './components/FaqSection';
 import BookingSection from './components/BookingSection';
 import Footer from './components/Footer';
 import FloatingSummaryBar from './components/FloatingSummaryBar';
+import CookieBanner from './components/CookieBanner';
+import LegalModals from './components/LegalModals';
 
 export default function App() {
   const [selectedServices, setSelectedServices] = useState([]);
+  const [activeLegalDoc, setActiveLegalDoc] = useState(null);
 
   const handleToggleService = (service) => {
     setSelectedServices((prev) => {
@@ -63,10 +66,15 @@ export default function App() {
             onClearServices={handleClearServices}
           />
         </main>
-        <Footer />
+        <Footer onOpenLegal={setActiveLegalDoc} />
         <FloatingSummaryBar
           selectedServices={selectedServices}
           onClearAll={handleClearServices}
+        />
+        <CookieBanner onOpenPolicy={setActiveLegalDoc} />
+        <LegalModals
+          activeDoc={activeLegalDoc}
+          onClose={() => setActiveLegalDoc(null)}
         />
       </div>
     </MotionConfig>

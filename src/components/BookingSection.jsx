@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Navigation, Phone, X } from 'lucide-react';
+import { ExternalLink, MapPin, Navigation, Phone, X } from 'lucide-react';
 import { OPENING_HOURS, SALON_INFO } from '../data/salonData';
 import { getLiveOpeningStatus } from '../utils/openingHours';
+import { useCookieConsent } from '../utils/cookieConsent';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -22,6 +23,7 @@ export default function BookingSection({
   onClearServices,
 }) {
   const [liveStatus, setLiveStatus] = useState(() => getLiveOpeningStatus());
+  const { mapsAllowed, acceptAll } = useCookieConsent();
 
   useEffect(() => {
     const interval = setInterval(() => setLiveStatus(getLiveOpeningStatus()), 60_000);
@@ -211,17 +213,53 @@ export default function BookingSection({
           </div>
         </div>
 
-        {/* Framed map */}
+        {/* Framed map with GDPR preventive block until consented */}
         <div className="mt-16">
-          <div className="h-[360px] w-full overflow-hidden rounded-sm border border-[#E2DDD5] bg-[#F2EFE9] md:h-[420px]">
-            <iframe
-              src={MAPS_EMBED_URL}
-              title="Mappa Valerio Parrucchiere Maschile Ferrara"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="h-full w-full border-0 grayscale-[35%] contrast-[1.03] transition-all duration-700 hover:grayscale-0"
-              allowFullScreen
-            />
+          <div className="h-[360px] w-full overflow-hidden rounded-sm border border-[#E2DDD5] bg-[#FAF9F6] md:h-[420px]">
+            {mapsAllowed ? (
+              <iframe
+                src={MAPS_EMBED_URL}
+                title="Mappa Valerio Parrucchiere Maschile Ferrara"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-full w-full border-0 grayscale-[35%] contrast-[1.03] transition-all duration-700 hover:grayscale-0"
+                allowFullScreen
+              />
+            ) : (
+              <div className="flex h-full w-full flex-col items-center justify-center px-6 text-center">
+                <MapPin
+                  className="h-7 w-7 text-[#9E7240]"
+                  strokeWidth={1.25}
+                  aria-hidden="true"
+                />
+                <p className="mt-4 font-heading text-xl font-semibold tracking-[-0.03em] text-[#121211]">
+                  Mappa interattiva Google Maps
+                </p>
+                <p className="mt-2 max-w-md text-sm leading-relaxed text-[#57534E]">
+                  Per tutelare la tua privacy, la mappa di Google Maps viene caricata solo
+                  dopo il tuo consenso. Puoi attivarla qui oppure aprire direttamente le
+                  indicazioni.
+                </p>
+                <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+                  <button
+                    type="button"
+                    onClick={acceptAll}
+                    className="inline-flex min-h-[46px] items-center justify-center rounded-sm bg-[#121211] px-6 py-2.5 text-xs font-medium tracking-[0.1em] text-[#FAF9F6] uppercase transition-colors hover:bg-[#9E7240]"
+                  >
+                    Carica Mappa Google
+                  </button>
+                  <a
+                    href={SALON_INFO.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-sm border border-[#121211] px-5 py-2.5 text-xs font-medium tracking-[0.1em] text-[#121211] uppercase transition-colors hover:bg-[#121211] hover:text-[#FAF9F6]"
+                  >
+                    Apri su Google Maps
+                    <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="mt-4 flex flex-col items-start justify-between gap-4 border-y border-[#E2DDD5] py-5 sm:flex-row sm:items-center">
